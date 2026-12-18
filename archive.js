@@ -15,6 +15,46 @@ const sources = [
   ['Greater Dallas White Pages, June 1997','James Cinquemani Metals Craftsman',unt(1763615,165)],
   ['Greater Dallas Yellow Pages, January 2007','James Cinquemani Metals Craftsman',unt(1760758,108)]
 ];
+const plan = page => 'https://dallascityhall.com/departments/pnv/Documents/Fort%20Worth%20Avenue%20Land%20Use%20Plan%202004_.pdf#page='+page;
+const certificates = page => 'https://dallascityhall.com/departments/pnv/strategic-planning/Documents/plans/2000/Fort%20Worth%20Avenue%20Corridor%20Land%20Use%20-%202005.pdf#page='+page;
+sources.push(
+  ['Dallas City Directory, 1936','Hardwick Avenue · Formerly Henry',unt(806921,1615)], // 10
+  ['Dallas City Directory, 1939','Hardwick · Federal Pipe & Foundry and Church of God in Christ',unt(806920,1130)],
+  ['Dallas City Directory, 1941','Motor In-Market · Willis S. Carpenter, manager',unt(806925,674)],
+  ['Dallas City Directory, 1944–45','Carpenter · The men behind two different stores',unt(806908,3747)],
+  ['Dallas City Directory, 1944–45','Markets · 300 West Commerce',unt(806908,3546)],
+  ['Dallas City Directory, 1955','West Commerce · North Beckley to Hardwick',unt(806917,1355)],
+  ['Dallas City Directory, 1956','Retail grocers · Warren’s Grocery',unt(806926,3457)],
+  ['Dallas City Directory, 1956','Warren · Proprietor and address range',unt(806926,2720)],
+  ['Dallas City Directory, 1956','Hardwick · Street listings',unt(806926,1586)],
+  ['Dallas City Directory, 1957','Hardwick · Households, shops and cross streets',unt(806909,2003)],
+  ['Dallas City Directory, 1956','Parker Neon Sign Company · 2345 Hardwick',unt(806926,955)], // 20
+  ['Dallas City Directory, 1957','Porter refrigeration service · 2334 Hardwick',unt(806909,1358)],
+  ['Dallas occupancy index, 1980','General merchandise or food store · 2410 Hardwick · PDF',certificates(103)],
+  ['Dallas occupancy index, 1979–81','Warehouses · 2333, 2334 and 2335 Hardwick · PDF',plan(117)],
+  ['Dallas occupancy index, 1985','PDQ Press · 2335 Hardwick · PDF',certificates(113)],
+  ['Greater Dallas Yellow Pages, 1993','PDQ Press · 2335 Hardwick',unt(1763629,1049)],
+  ['Greater Dallas White Pages, 1994–95','A & A Sheet Metal · 2334 Hardwick',unt(1763624,47)],
+  ['Greater Dallas Yellow Pages, 2005','Sheet metal businesses · 2334 Hardwick',unt(1760792,1559)],
+  ['Commerce Street Viaduct, 1930','Historic American Engineering Record · Lamar-McKinney Viaduct, p. 8 · PDF','https://dallascityhall.com/departments/sustainabledevelopment/historicpreservation/HP%20Documents/Resources%20Page/Lamar-McKinney%20Bridge%20Historic%20American%20Engineering%20Record.pdf#page=8'],
+  ['The Trinity from the air','SMU Libraries · Lloyd Long’s 1933 aerial photographs','https://blog.smu.edu/smulibraries/2013/10/25/trinity-river-flood-control-depicted-in-miscellaneous-aerial-views-of-dallas-1930s-1940s/'],
+  ['West Dallas land use study, 1999','City of Dallas · Population, annexation and the 1948 household survey · PDF','https://dallascityhall.com/departments/pnv/Documents/West%20Dallas%20Comprehensive%20Land%20Use%20study%20Revised%201999.pdf#page=18'], //30
+  ['Fort Worth Avenue corridor study','City of Dallas · The Cut-Off, motor courts and through traffic · PDF',plan(14)],
+  ['The Dallas–Fort Worth Turnpike','North Texas Tollway Authority · 2017 annual report, p. 8 · PDF','https://www.ntta.org/sites/default/files/2023-01/2017%20NTTA%20SYSTEM%20Annual%20Report.pdf#page=8'],
+  ['West Commerce Riverside, 2005','City of Dallas · Trinity River Corridor plan, study area 15 · PDF','https://dallascityhall.com/departments/pnv/Strategic%20Planning%20Division%20Documents/plans/Trinity%20River%20Corridor%20Comprehensive%20Land%20Use%20Plan%202005.pdf#page=89'],
+  ['Gallery Talk, 2009','D Magazine · The Naturalists at Haley-Henman','https://www.dmagazine.com/publications/d-home/2009/september-october/gallery-talk/'],
+  ['The gallery becomes a salon','City of Dallas · Fort Worth Avenue district report, 2013 · PDF','https://citysecretary2.dallascityhall.com/resolutions/2014/02-26-14/14-0385.PDF#page=6'],
+  ['West Commerce and Yorktown','City of Dallas · Fort Worth Avenue district report, 2023–24 · PDF','https://citysecretary2.dallascityhall.com/resolutions/2025/02-26-25/25-0368.pdf#page=8'],
+  ['Modera Trinity on North Beckley','City of Dallas · Fort Worth Avenue district report, 2024–25 · PDF','https://dallasecodev.org/DocumentCenter/View/5647/Fort-Worth-Avenue-TIF-District-Annual-Report-FY24-25-PDF#page=8'],
+  ['Jim Cinquemani, in his own words','Metals Craftsman · Apprenticeship, Dallas Metalsmiths and the independent shop','https://www.metalscraftsman.com/about'],
+  ['Arbor, 2001','Texas Sculpture Garden · Artist biography, commissions and photographs','https://www.texassculpturegarden.org/arbor'],
+  ['A New View · Harrow by Linnea Glatt','Leigh Arnold, Nasher Sculpture Center · The sculpture and its mechanism','https://www.nashersculpturecenter.org/read-watch/articles/article/id/103'], //40
+  ['Harrow, 1992','Smithsonian American Art Museum · Inventories of American Painting and Sculpture','https://www.si.edu/object/harrow-sculpture%3Asiris_ari_323000'],
+  ['Property profile · 2412 Hardwick','Plot Easy · Secondary property data, including the reported construction year','https://ploteasy.com/property-details/2412343/2412-hardwick-st-dallas-tx-75208'],
+  ['Dallas occupancy index, 1985–98','Office, showroom and warehouse uses on Hardwick · PDF',certificates(111)],
+  ['Dallas City Directory, 1944–45','Hardwick Avenue · Households south of Commerce',unt(806908,3073)],
+  ['Greater Dallas Yellow Pages, 2003','Metals Craftsman · The Dallas listing',unt(1763637,1154)]
+);
 const photos = [
   {file:'market',name:'Motor In Market',anchor:70,desc:'Three flags fly above a low storefront. The awning lists drinks, fruit, vegetables, groceries, meats and tobacco. A car is parked alongside the building.',spots:[[47,63,'market'],[71,73,'produce']]},
   {file:'corner',name:'West Commerce at Hardwick',anchor:66,desc:'A child stands near a fire hydrant. Along the restaurant wall, a cartoon calf races across a field. The street beyond is Hardwick.',spots:[[41,69,'mural'],[66,74,'crossing']]},
@@ -35,17 +75,113 @@ const entries = {
   metals:['1983','A metals workshop','In October 1983, the Dallas Yellow Pages listed James Cinquemani Metals Company at 2412 Hardwick. A business that shaped metal had taken the place in the directory once held by a general merchant.','The 1986–87 directory places the company among custom metal fabricators. Together, the two listings connect a trade to this address, while leaving the exact opening date an open question.',[6,7],'direct'],
   fabrication:['1986–87','Custom metal fabrication','A customer looking for a metal fabricator in the Dallas Yellow Pages could find James Cinquemani Metals Company under that trade heading.','The entry repeats 2412 Hardwick and the same local phone number printed in 1983.',[6,7],'direct'],
   craftsman:['1997','A craftsman’s name','By June 1997, the directory described the business as James Cinquemani Metals Craftsman. The address was still 2412 Hardwick.','The word “Craftsman” had replaced “Company” in the printed listing. This is evidence of a change in how the business appeared to readers. The listing alone does not establish a legal name change.',[7,8],'direct'],
-  last:['2007','Twenty-four years in print','The January 2007 Yellow Pages again listed James Cinquemani Metals Craftsman at 2412 Hardwick.','The entries in this archive span 24 calendar years, from 1983 to 2007. The last date here marks the latest directory in this selection. It does not give a closing date.',[6,8,9],'direct']
+  last:['2007','Twenty-four years in print','The January 2007 Yellow Pages again listed James Cinquemani Metals Craftsman at 2412 Hardwick.','Twenty-four years separate the dates on the 1983 and 2007 volumes. The last date here marks the latest directory in this selection. It does not give a closing date.',[6,8,9],'direct']
 };
+// Readers can follow the four chapters without opening a panel.
+const story = {
+  market:[
+    'Look past the car in Arthur Rothstein’s 1942 photograph. A row of crates reaches almost to the road, and someone has painted a shopping list across the awning. A driver coming along West Commerce could see what was for sale before deciding whether to pull over.',
+    'The shop was the Motor In Market at 300 West Commerce. The year before Rothstein came through, the Dallas directory named its manager, Willis S. Carpenter. The 1944–45 edition gave the business a longer name, the Motor-In Market & Trailer Camp. Look again at the far right of the photograph and you can pick out the camp sign beside the tree.',
+    'Hardwick was also Carpenter’s home street. The 1944–45 directory put him at 2425 Hardwick Avenue. A decade later the directory would place his business on the even-numbered side of Hardwick, at 2412.'
+  ],
+  mercantile:[
+    'A property summary dates the 2,048-square-foot building at 2412 to 1948, six years after Rothstein’s visit. The year comes from a property database. The original building permit has yet to surface.',
+    'One way to find 2412 in the 1955 city directory is to look under C. The typesetter saved space by repeating the family name with ditto marks. Carry that name down the column and the entry reads Carpenter Mercantile Company, Willis S. Carpenter, general merchandise, 2412 Hardwick Avenue.',
+    'Turn to the back of the book and the same shop appears among Dallas’s general merchants. Two routes through one directory lead to the same door. The photograph tells us what the earlier market sold. The new listing leaves us to wonder how much of the space at 2412 went to groceries and what else Carpenter put on his shelves.',
+    'There was another Carpenter grocery nearby. The 1944–45 directory credits the store at 701 West Commerce to William T. Carpenter. The initials matter when following Willis from the corner onto Hardwick.'
+  ],
+  gap:[
+    'For a moment in 1956, the single number disappears. The directory lists R. H. Warren’s grocery at 2410–24 Hardwick. That span takes in 2412. It could have described several doors, but the entry gives no floor plan and says nothing about how Warren used the space.',
+    'A year later Carpenter Mercantile is back in the book as a grocery at 2424. A reader following the street listings goes straight from a vacant 2402 to Carpenter’s store. What happened between those numbers remains an open question.',
+    'Two later records bring us back to the same block. On July 23, 1980, the city recorded a small store at 2410. On November 17, 1982, it recorded indoor industrial use at that same number. The second entry carries the name J. B. Cinquemani.'
+  ],
+  metals:[
+    'Open the October 1983 Yellow Pages and the address is exact again. James Cinquemani Metals Company, 2412 Hardwick. By 1986, anyone with a job in mind could find the shop among Dallas’s custom metal fabricators.',
+    'Jim Cinquemani learned to weld and machine metal in his father’s tool and die shop. At the end of the day he turned scraps into sculpture. As a teenager he helped sculptor Heri Bartscht weld and cast bronze in North Oak Cliff, then stayed on as an apprentice.',
+    'After years in local shops, including Dallas Metalsmiths, he went independent in 1980. He wanted work he could manage largely with his own hands. Architects began asking him to help decide how a piece should look as well as how to make it.',
+    'The Texas Sculpture Garden credits him with architectural work for the Meyerson Symphony Center and SMU’s Bridwell Library. Back on Hardwick, the June 1997 phone book had a new way of introducing him. “Metals Company” had become “Metals Craftsman.” That same title and street number were still in print in January 2007.'
+  ]
+};
+const moreRecords={
+  bridge:['1930','The first crossing','On July 24, officials drove across the new Commerce Street Viaduct. By afternoon a truck had bogged down in the dirt on the eastern approach. Traffic had to wait months for the bridge to reopen.','SMU’s aerial photographs show the scale of the work around the crossing. The levees, the new river course and the roads all had to fit together. The through route would carry customers past the Hardwick intersection.',[28,29,31],'area'],
+  henry:['1936','When Hardwick was Henry','The street guide preserves an earlier name in parentheses, Henry. It puts Hardwick three streets west of North Beckley, stretching from Coombs Creek toward the Texas & Pacific Railway.','John Ratliff appears at 2302, John Anderson at 2306 and Louis Roulain at 2410. These are glimpses of the households on the street before the later mercantile listing. The directory supplies no date for the name change.',[10,11],'area'],
+  foundry:['1939','The foundry and the church','Federal Pipe & Foundry Company appears at 2311 Hardwick. Three numbers away, the street guide names the Church of God in Christ and the Rev. Edw. Jones at 2314.','In 1936 the entry at 2314 had been simply Edw. Jones. The fuller listing three years later gives a sense of the community behind the names, even though it cannot tell us where or when the congregation first gathered.',[10,11,44],'area'],
+  building:['1948','A date for the building','A property summary gives 1948 as the construction year for the building at 2412 and reports 2,048 square feet of floor area. Its legal description places the property in block 6812 of Coffman’s West Dallas.','This is a reported year from a secondary property database. An original building permit could establish a firmer date. The figure also gives a reason to look closely at the address of the market photographed six years earlier. The directory places that store on West Commerce.',[42,1,2],'direct'],
+  warren:['1956','Warren’s Grocery','The grocery section gives an unusual address, 2410–24 Hardwick. The alphabetical listing repeats it and supplies the proprietor’s initials, R. H. Warren.','The range includes both 2412 and 2424, numbers associated with Carpenter in different years. It is the closest lead we have to a grocery at 2412 after 1955. There is no evidence here of a sale between the two men.',[16,17,18,2,4],'area'],
+  neon:['1957','Ice cream and neon','Weldon D. Porter’s refrigeration business shared the 2334 listing with Joy Ice Cream. Farther up Hardwick, Parker Neon Sign Company and Animated Neon Specialties appear in the same short run of addresses.','Refrigerated counters and bright signs were features of roadside commerce. Here, close to the highway, two of the trades behind those storefronts had addresses of their own. The directories give no indication of who made the signs for Carpenter’s market.',[18,19,20,21],'area'],
+  turnpike:['1957','A faster way to Fort Worth','In September 1957 the Texas Turnpike Authority dedicated the new toll road between Dallas and Fort Worth. By November 8 it had served a million patrons.','For drivers the new road offered another route. For the businesses along the old Cut-Off it meant losing some of the passing trade. The city’s corridor study describes the change across Fort Worth Avenue. No individual shop’s closing date can be read from it.',[31,32],'area'],
+  warehouses:['1979','Two warehouses in one day','On June 8 the city recorded warehouses at 2333 and 2335 Hardwick. One entry names Big State Waterproofing, the other Bredow-Bruner.','In June 1981 a warehouse entry followed at 2334. The dates mark certificates of occupancy. The walls of those buildings may have gone up long before the paperwork.',[23],'area'],
+  store:['1980','A small store at 2410','The city’s entry for July 23 names Patricia Hunsucker and classifies the use at 2410 Hardwick as a general merchandise or food store of 3,500 square feet or less.','That number is the upper limit of a city category, not a measurement of the shop. The certificate adds a retail use at the first number in Warren’s old range, twenty-four years after his grocery appeared there. It does not establish continuous operation.',[22,16,5],'area'],
+  press:['1985','PDQ Press at 2335','An occupancy record dated March 13 puts PDQ Press at 2335, the same number assigned to a warehouse in 1979. The business is still listed there in the December 1993 Yellow Pages.','A customer could find a printer and a metalworker within one block of each other.',[23,24,25,7],'area'],
+  harrow:['1992','A clock drawn in sand','At Lubben Plaza downtown, Linnea Glatt’s sculpture Harrow traces circles through sand. Its steel cone makes one circuit in twenty-four hours. A visitor in a hurry might easily miss that anything is moving.','Glatt and Jim Cinquemani designed the moving parts together. A motor rated at just one-fortieth of a horsepower drives the work, with three safeguards to stop it if something blocks its path. The Nasher credits Cinquemani with encouraging Glatt to make the drawing move. These accounts describe the collaboration without identifying the fabrication site.',[40,41],'work'],
+  arbor:['2001','A framework for vines','In Arbor, a commission for the Texas Sculpture Garden, a grid of metal rods bends and turns. Vines can follow those curves for a while and then escape the pattern.','Cinquemani compared the plant’s growth with the way people learn from the structures around them and eventually find their own paths. The garden’s photographs show the piece at its destination. Where each part was made is unrecorded here.',[39],'work'],
+  gallery:['2009','Paintings at 2335','D Magazine sent readers to 2335 Hardwick to see The Naturalists at Haley-Henman Gallery. Sunny Jacquet was one of four painters in the show.','The city’s district report records the gallery’s departure in 2012 and the opening of the Salon on Bishop in the former gallery space in 2013. A photograph in that report shows the storefront from the street.',[34,35],'area'],
+  housing:['2015–16','New neighbors on Commerce','In 2015, 444 West Commerce gained 252 apartments and retail space. The following year Alta Yorktown added another 226 apartments at 660 Yorktown.','Those two projects brought 478 apartments to streets near the little shops and warehouses of Hardwick. The city’s project register records their completion and size, without telling us who moved in.',[36],'area'],
+  beckley:['2024','Homes on North Beckley','The city’s district report lists Modera Trinity at 2350 North Beckley as complete in 2024, with 204 apartments and 3,925 square feet of retail space.','Compare that entry with the 2005 planning study. Planners used Hardwick as the western boundary of a roughly hundred-acre area that they described as industrial. They pictured new housing near Beckley nearly two decades before this entry appeared.',[33,37],'area']
+};
+Object.assign(entries,moreRecords);
+function revise(key,title,lead,body,refs){
+  const row=entries[key];
+  row.splice(1,4,title,lead,body,refs);
+}
+revise('market','The market on the corner','In 1941 the directory lists Willis S. Carpenter as manager of the Motor In-Market at 300 West Commerce. Arthur Rothstein’s photograph the following year shows the shop from the road.','A later directory couples the market with a trailer camp and lists Carpenter at home at 2425 Hardwick. His work and his home were within the same small stretch of streets. The photograph gives us the setting for his later store at 2412.',[0,12,1,13,14]);
+revise('mercantile','Carpenter Mercantile','The 1955 alphabetical listing ties Willis S. Carpenter to 2412 Hardwick Avenue. The classified section repeats the address under general merchandise.','An alphabetical listing answered the question “Who runs it?” A listing by trade answered “Where do I shop?” The two sections of the same volume agree on the street number. Neither records a transfer of title. The building’s reported 1948 date comes from a separate property summary.',[2,3,42,13]);
+revise('gap','The missing years','The four numbers that matter are 2410, 2412, 2424 and the range 2410–24. Two of those numbers bookend a single grocery listing in 1956.','A plan showing entrances, or a run of dated street directories from the 1960s and 1970s, could help resolve the gap. The 1980 and 1982 city entries identify different uses at 2410. Only the 1983 business listing returns us to exactly 2412.',[16,17,19,22,5,6]);
+revise('certificate','An industrial use at 2410','The city’s November 17 certificate lists J. B. Cinquemani and L. Glati under indoor industrial use. The street number is 2410.','This is the spelling in the published index. The later collaboration between James Cinquemani and Linnea Glatt is independently documented. Identifying the second person in this entry would require a clearer original record. The October 1983 listing gives the metals business its own address at 2412.',[5,22,6,40]);
+revise('metals','A metals workshop','The October 1983 Yellow Pages puts James Cinquemani Metals Company at 2412 Hardwick. Jim’s own account dates the start of his independent practice to 1980. Those dates answer different questions.','One of his early metalworking jobs involved building armored limousines for a year. In 1975 he joined Dallas Metalsmiths, learning to work from designers’ specifications in brass, bronze, aluminum and steel. Later he would collaborate on the designs themselves.',[6,7,38,39,8,9]);
+revise('craftsman','A craftsman’s name','The 1997 White Pages gives the business a more personal description, James Cinquemani Metals Craftsman. The same wording appears in the Yellow Pages in 2003 and 2007.','The change in wording suits the objects in his portfolio. Gates had to swing, light fixtures had to illuminate a room, and arbors had to support living plants. AIA Dallas recognized his work with a Craftsman Award in 1991, according to the Texas Sculpture Garden.',[8,45,9,39]);
+// Each stop stays in the reading flow. Its source list opens separately.
+const walks = [
+  {id:'crossing',short:'The crossing',era:'1930–39',title:'A street once called Henry',refs:[28,29,10,11,44],copy:[
+    'On the morning of July 24, 1930, Dallas County officials drove over the new Commerce Street Viaduct. By afternoon, a truck had sunk into the loose dirt at the eastern approach. The bridge closed again until the end of the year.',
+    'For a sense of what the engineers were up against, look at Lloyd Long’s aerial photograph from December 1933. Bridges reach across a wide strip of floodplain. Dallas was moving the Trinity into a new channel and building levees on either side. The viaduct gave travelers a way across, even as the land beneath it was changing shape.',
+    'On the west side of that crossing, the 1936 street guide gives Hardwick Avenue an older name in parentheses, Henry. Its directions begin at Coombs Creek, three streets west of North Beckley, and run north toward the Texas & Pacific Railway. Following those directions brings us past John Ratliff at 2302 and John Anderson at 2306, then to Louis Roulain at 2410.',
+    'One door in particular rewards a second look. In 1936 the entry for 2314 reads simply “Jones Edw.” Three years later the directory lists the Church of God in Christ at 2314 and a title beside Jones’s name, Reverend. At 2311, just on the other side of the street, was Federal Pipe & Foundry. A church, a foundry and a row of family homes shared a short stretch of Hardwick.'
+  ]},
+  {id:'roadside',short:'West Commerce',era:'1941–55',title:'A meal, a tire and a place to sleep',refs:[0,1,14,15,30,31],copy:[
+    'To retrace the last part of the drive toward downtown in 1942, start at 311 West Commerce. Jake’s Auto Parts No. 2 bought old cars. A few doors along, the Bull Calf Stand at 301 offered barbecue. Across the road at 300, the market sold groceries beside a trailer camp. A traveler could get quite a bit done without leaving sight of the intersection.',
+    'Rothstein photographed the restaurant twice. In one frame the blank backs of two billboards almost swallow the little building. From the side, you can read the joke painted across its wall. A cartoon calf is on the run beneath a promise of calf fries. Near the hydrant, a child has stopped to look at the photographer.',
+    'The road offered conveniences that many residents still lacked at home. A 1948 survey by the Council of Social Agencies found that fewer than six in a hundred West Dallas households had bathing facilities with running water. Residents pressed Dallas to bring the area into the city. The city’s later history describes crews laying water mains and sewers and improving streets after annexation. The survey covered West Dallas as a whole.',
+    'By 1955, a walk along Commerce from Beckley toward Hardwick passed a tool and forge shop, a trailer rental business and a feed store. Closer to the intersection stood a muffler shop at 269 and the Hi-Way Sign Shop at 280. Think of the work behind the market photograph. Someone had to paint the signs, move the goods and keep the trucks running.'
+  ]},
+  {id:'shops',short:'The working block',era:'1956–81',title:'Ice cream, neon and the turnpike',refs:[18,19,20,21,31,32,23],copy:[
+    'In the 1957 directory, the best pairing on Hardwick is at 2334. Weldon D. Porter’s refrigeration service appears there with Joy Ice Cream. The listing stops short of telling us whether the two shared a counter or a repair bill. It does tell us that someone looking for either one could use the same address.',
+    'Parker Neon Sign Company was at 2345, and Animated Neon Specialties was at 2347. The street guide also records apartments, a construction concern, a warehouse for an electrical company and individual residents. Beyond West Commerce, signs of the highway trade pick up again with truck and trailer repair.',
+    'That September the Dallas–Fort Worth Turnpike was dedicated. By November 8, the authority had already counted a million patrons. A motorist could now make the trip without passing the market corner. The city’s history of Fort Worth Avenue traces the decline of the old roadside trade to that shift in traffic.',
+    'The records grow thin for the next two decades. When the city’s occupancy index picks up the story on June 8, 1979, it lists two warehouses on Hardwick on the same day. Big State Waterproofing was at 2333 and Bredow-Bruner at 2335. In 1981 the city recorded a warehouse at 2334, the old ice cream address.'
+  ]},
+  {id:'makers',short:'Metal and print',era:'1983–2007',title:'What a metalworker could make',refs:[6,7,38,40,41,39,24,25,43,26,27],copy:[
+    'James Cinquemani was one of several makers on the street. In 1985, the occupancy index puts PDQ Press at 2335. The printer still appears in the 1993 Yellow Pages. Across the street at 2334, the 1994–95 White Pages list A & A Sheet Metal. A decade later, that firm was still taking calls at the same address.',
+    'For a sense of the range of work behind the words “custom metal fabricators,” follow Cinquemani across the river to Lubben Plaza at Young and Market. In 1992, artist Linnea Glatt installed <em>Harrow</em> there. A giant steel cone rolls through a bed of sand on a circular track thirty feet across. It takes a full day to go around once.',
+    'Glatt and Cinquemani worked out the mechanics together. A motor of just one-fortieth of a horsepower drives the cone. Three safeguards stop it if something gets in the way. The movement is so slow that the grooves left in the sand are often easier to see than the motion itself.',
+    'A 2001 commission took a different approach to movement. For <em>Arbor</em>, Cinquemani bent metal rods into paths that climbing plants could follow, then leave behind as they grew. Both works belong to the career of the craftsman listed at 2412. Their published histories leave the exact fabrication locations open.'
+  ]},
+  {id:'neighbors',short:'New neighbors',era:'2005–24',title:'A gallery on the warehouse block',refs:[33,34,35,36,37,0],copy:[
+    'In 2005, Dallas planners drew a line down Hardwick. They used the street as the western edge of an area they called West Commerce Riverside, about a hundred acres between the railroad, the levees and Interstate 30. Their description of the existing district was industrial. Their drawings imagined shops, entertainment and new housing near Beckley.',
+    'One change was small enough to fit inside a familiar doorway. In 2009, <em>D Magazine</em> directed readers to 2335 Hardwick for <em>The Naturalists</em>, a show of four painters at Haley-Henman Gallery. Twenty-four years after the city listed PDQ Press there, people were coming to that address to look at paintings. In 2013 a salon opened in the old gallery space.',
+    'The next changes came by the hundreds. The city recorded 252 apartments at 444 West Commerce in 2015 and 226 at 660 Yorktown in 2016. At 2350 North Beckley, the 2024 entry for Modera Trinity adds 204 apartments and nearly 4,000 square feet of retail space.',
+    'Go back to Rothstein’s photograph and look beyond the market roof. Power lines cross the open sky. The hard part of recognizing this corner today is deciding which numbers to trust. On a return visit in 2025, Peter Orozco identified the market’s old 300 West Commerce site as 266 West Commerce. It is a useful warning for anyone trying to match a door in an old directory to a doorway today.'
+  ]}
+];
+const panels = document.querySelector('#walks');
+const walkMenu = document.querySelector('#walkMenu');
+walkMenu.innerHTML=walks.map(w=>'<a href="#walk-'+w.id+'"><span>'+w.era+'</span>'+w.short+'</a>').join('');
+panels.innerHTML=walks.map(w=>'<section class="walk" id="walk-'+w.id+'"><div class="label">'+w.era+'</div><h3>'+w.title+'</h3>'+w.copy.map(para=>'<p>'+para+'</p>').join('')+'<button class="notes" data-open="refs-'+w.id+'" aria-label="Sources for '+w.short+'">'+icon('stack')+'Chapter sources</button></section>').join('');
+const stops=all('.walk'),jumpLinks=all('#walkMenu a');
+function currentStop(){
+  let i=0;
+  for(let j=0;j<stops.length;j++)if(stops[j].getBoundingClientRect().top<innerHeight*.36)i=j;
+  jumpLinks.forEach((el,j)=>{if(i===j)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')});
+}
 const chapterKeys=['market','mercantile','gap','metals'];
-const recordKeys=['market','mercantile','grocery','certificate','metals','fabrication','craftsman','last'];
+const recordKeys=['bridge','henry','foundry','market','building','mercantile','warren','grocery','neon','turnpike','warehouses','store','certificate','metals','press','fabrication','harrow','craftsman','arbor','last','gallery','housing','beckley'];
 $('#chapters').innerHTML=chapterKeys.map(key=>{
   const [year,title,intro]=entries[key];
-  return '<article><div class="label">'+year+'</div><h2>'+title+'</h2><p>'+intro+'</p><button class="more" data-open="'+key+'">'+(key==='gap'?'Examine the clues':'Read the record')+icon('plus')+'</button></article>';
+  return '<article><div class="label">'+year+'</div><h2>'+title+'</h2>'+story[key].map(t=>'<p>'+t+'</p>').join('')+'<button class="more" data-open="'+key+'">'+(key==='gap'?'Examine the clues':'Read the record')+icon('plus')+'</button></article>';
 }).join('');
 $('#rows').innerHTML=recordKeys.map(key=>{
   const [year,title,,,,area]=entries[key];
-  return '<button class="row" data-open="'+key+'" data-area="'+area+'"><b>'+year+'</b><span class="name">'+title+'</span><small>'+(area==='direct'?'2412 Hardwick':'Nearby')+'</small><span class="round">'+icon('plus')+'</span></button>';
+  return '<button class="row" data-open="'+key+'" data-area="'+area+'"><b>'+year+'</b><span class="name">'+title+'</span><small>'+(area==='direct'?'2412 Hardwick':area==='work'?'Artwork':'Nearby')+'</small><span class="round">'+icon('plus')+'</span></button>';
 }).join('');
 all('[data-filter]').forEach(button=>button.onclick=()=>{
   const filter=button.dataset.filter;
@@ -115,15 +251,26 @@ function links(ids){
 }
 function details(key){
   let title,content,tag;
-  if(key==='sources'){
+  if(key.startsWith('refs-')){
+    const section=walks.find(w=>w.id===key.slice(5));
+    title=section.title;
+    tag='Sources · '+section.era;
+    content=links(section.refs);
+  }else if(key==='sources'){
     tag='Archive';title='Sources & credits';
-    content='<p>The Dallas directories and telephone books are available through the University of North Texas Libraries’ Portal to Texas History. Each link opens the relevant record in a new tab.</p>'+links(sources.map((_,i)=>i))+'<h3>About the photographs</h3><p>Arthur Rothstein photographed the route into Dallas in 1942. The four public-domain images come from the Library of Congress via Peter Orozco’s reconstruction of the drive. They show the neighborhood and the approach to Dallas. None is identified as 2412 Hardwick.</p>';
+    content='<p>Each chapter links to its own sources. The city directories and phone books below come from the University of North Texas Libraries’ Portal to Texas History. Links open in a new tab.</p>'+
+      '<h3>Photographs</h3><p>Arthur Rothstein photographed the route into Dallas in 1942. These four public-domain photographs come from the Library of Congress via Peter Orozco’s reconstruction of the drive. None has been identified as a photograph of 2412.</p>'+links([0])+
+      '<h3>Hardwick and West Commerce</h3>'+links([10,11,12,1,13,14,44,2,3,15,16,17,18,20,4,19,21,42])+
+      '<h3>Occupancy records</h3>'+links([23,22,5,24,43])+
+      '<h3>Telephone directories</h3>'+links([6,7,25,26,8,45,27,9])+
+      '<h3>Metalwork and public art</h3>'+links([38,39,40,41])+
+      '<h3>Neighborhood history</h3>'+links([28,29,30,31,32,33,34,35,36,37]);
   }else{
     const p=photos[frame];
     const [date,name,intro,body,ids,area,num]=key==='photo'?['1942',p.name,p.desc,'Arthur Rothstein photographed this scene on the drive into Dallas. It shows the setting for the history of 2412 Hardwick. The building at 2412 has yet to be identified in a period photograph.',frame===3?[0]:[0,1],'photo',frame]:entries[key];
-    tag=date+' · '+({area:'Nearby',photo:'Photograph',direct:'2412 Hardwick'})[area];
+    tag=date+' · '+({area:'Nearby',work:'Artwork',photo:'Photograph',direct:'2412 Hardwick'})[area];
     title=name;
-    content=(num===undefined?'':'<button class="zoom" data-zoom="'+num+'" aria-label="Enlarge '+photos[num].name+'"><img src="'+photos[num].file+'.jpg" alt="'+photos[num].desc+'">'+icon('expand')+'</button>')+'<p>'+intro+'</p><p>'+body+'</p><h3>Original sources</h3>'+links(ids);
+    content=(num===undefined?'':'<button class="zoom" data-zoom="'+num+'" aria-label="Enlarge '+photos[num].name+'"><img src="'+photos[num].file+'.jpg" alt="'+photos[num].desc+'">'+icon('expand')+'</button>')+'<p>'+intro+'</p><p>'+body+'</p><h3>Sources & reading</h3>'+links(ids);
   }
   $('#tag').textContent=tag;
   $('#details').innerHTML='<h2 id="panelTitle">'+title+'</h2>'+content;
@@ -141,6 +288,7 @@ const header=$('header'),titleEl=$('#title'),controls=$('.controls'),progress=$(
 let queued=false;
 function paint(){
   queued=false;
+  currentStop();
   const h=innerHeight;
   const ratio=reduce.matches?0:Math.min(1,Math.max(0,scrollY/h));
   header.classList.toggle('pinned',scrollY>40);
@@ -171,3 +319,4 @@ addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(pai
 addEventListener('resize',refresh);
 reduce.addEventListener('change',refresh);
 show(0);refresh();
+

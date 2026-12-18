@@ -9,8 +9,8 @@
 <title>2412 Hardwick Street · Dallas, Texas</title>
 <meta name="description" content="Explore a West Dallas address through Arthur Rothstein’s photographs, city directories and the story of a metals workshop.">
 <link rel="preload" as="image" href="market.jpg">
-<link rel="stylesheet" href="style.css?v=6727fe2e">
-<script src="archive.js" defer></script>
+<link rel="stylesheet" href="style.css?v=neighborhood1">
+<script src="archive.js?v=neighborhood1" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -21,8 +21,8 @@
 <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
 <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 </svg>
-<header><a class="brand" href="#home"><svg><use href="#house"/></svg>Hardwick Archive</a>
-<nav><a href="#story">The Story</a><a href="#timeline">Timeline</a><button class="archive" data-open="sources"><svg><use href="#stack"/></svg>Sources</button></nav>
+<header><a class="brand" href="#home" aria-label="Hardwick Archive"><svg><use href="#house"/></svg><span>Hardwick Archive</span></a>
+<nav><a href="#story">The Story</a><a href="#block">The Block</a><a href="#timeline">Timeline</a><button class="archive" aria-label="Sources" data-open="sources"><svg><use href="#stack"/></svg><span>Sources</span></button></nav>
 <div id="progress"></div></header>
 <main>
 <section id="home" aria-label="Photographs of West Dallas in 1942">
@@ -51,10 +51,22 @@
 </div>
 <div id="chapters"></div>
 </section>
+<section id="block" aria-labelledby="blockTitle">
+<div class="blockCover">
+<img src="stand.jpg" alt="The Bull Calf Stand behind two enormous billboards on West Commerce in 1942" loading="lazy">
+<div><div class="label">West Dallas &nbsp; / &nbsp; 1930–2024</div><h2 id="blockTitle">Around the <em>block</em></h2>
+<p>Before apartments lined West Commerce, these blocks held a foundry, a church, a neon shop and a printer. Five stories follow the people who made a living here.</p>
+<button class="photoNote" data-open="stand"><svg aria-hidden="true"><use href="#info"/></svg>Bull Calf Stand, 1942 · Arthur Rothstein</button></div>
+</div>
+<div class="reading">
+<aside><div class="label">On these streets</div><div id="walkMenu"></div></aside>
+<div id="walks"></div>
+</div>
+</section>
 <section id="timeline">
 <div class="label">The records</div>
 <h2>Timeline</h2>
-<div class="filters" role="group" aria-label="Filter timeline"><button aria-pressed="true" data-filter="all">All records</button><button data-filter="direct" aria-pressed="false">2412 only</button><button data-filter="area" aria-pressed="false">Nearby</button></div>
+<div class="filters" role="group" aria-label="Filter timeline"><button aria-pressed="true" data-filter="all">All records</button><button data-filter="direct" aria-pressed="false">2412 only</button><button data-filter="area" aria-pressed="false">Nearby</button><button data-filter="work" aria-pressed="false">Artworks</button></div>
 <div id="rows"></div>
 </section>
 </main>
@@ -63,3 +75,4 @@
 <dialog id="viewer" aria-label="Full photograph"><button class="round close" aria-label="Close photograph"><svg><use href="#plus"/></svg></button><img alt=""><div><button class="round" aria-label="Previous image"><svg><use href="#chev"/></svg></button><span></span><button class="round" aria-label="Next image"><svg><use href="#chev"/></svg></button></div></dialog>
 <noscript>Enable JavaScript to explore the photographs and the Dallas directories.</noscript>
 </body></html>
+
