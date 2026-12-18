@@ -55,6 +55,16 @@ sources.push(
   ['Dallas City Directory, 1944–45','Hardwick Avenue · Households south of Commerce',unt(806908,3073)],
   ['Greater Dallas Yellow Pages, 2003','Metals Craftsman · The Dallas listing',unt(1763637,1154)]
 );
+sources.push(
+  ['Linnea Glatt · Artist’s résumé','Commissions, collections, teaching and awards','https://www.linneaglatt.com/cv'],
+  ['Of Moth and Rust, 2023','Nasher Sculpture Center · Installation views, early sculptures and a conversation with Linnea','https://www.nashersculpturecenter.org/art/nasher-public/exhibition/id/318'],
+  ['Installing Harrow, 1992','Photograph by Judith Segura · Linnea Glatt and James B. Cinquemani at Lubben Plaza','https://downtowndallasparks.org/wp-content/uploads/2024/03/Lubben-Art-Installation019.jpg'],
+  ['The story of Lubben Plaza','Downtown Dallas Parks Conservancy · Kelley Smith on the installation and restoration of Harrow','https://downtowndallasparks.org/lubben-plaza-precursor-to-the-priority-parks/'],
+  ['Linnea Glatt’s public commissions','Nasher Sculpture Center · Mimi’s Garden and public art across the country','https://www.nashersculpturecenter.org/press/press-releases/news/id/230'],
+  ['Selected metalworks','James Cinquemani · Photographs from the artist’s portfolio','https://www.metalscraftsman.com/emotional'],
+  ['Linnea Glatt on Of Moth and Rust','Nasher Sculpture Center · Video interview with the artist','https://www.youtube.com/watch?v=MH05PUoZI4g']
+);
+const artistSources=[48,49,40,41,46,38,47,39,50,51,52];
 const photos = [
   {file:'market',name:'Motor In Market',anchor:70,desc:'Three flags fly above a low storefront. The awning lists drinks, fruit, vegetables, groceries, meats and tobacco. A car is parked alongside the building.',spots:[[47,63,'market'],[71,73,'produce']]},
   {file:'corner',name:'West Commerce at Hardwick',anchor:66,desc:'A child stands near a fire hydrant. Along the restaurant wall, a cartoon calf races across a field. The street beyond is Hardwick.',spots:[[41,69,'mural'],[66,74,'crossing']]},
@@ -95,11 +105,17 @@ const story = {
     'A year later Carpenter Mercantile is back in the book as a grocery at 2424. A reader following the street listings goes straight from a vacant 2402 to Carpenter’s store. What happened between those numbers remains an open question.',
     'Two later records bring us back to the same block. On July 23, 1980, the city recorded a small store at 2410. On November 17, 1982, it recorded indoor industrial use at that same number. The second entry carries the name J. B. Cinquemani.'
   ],
-  metals:[
-    'Open the October 1983 Yellow Pages and the address is exact again. James Cinquemani Metals Company, 2412 Hardwick. By 1986, anyone with a job in mind could find the shop among Dallas’s custom metal fabricators.',
-    'Jim Cinquemani learned to weld and machine metal in his father’s tool and die shop. At the end of the day he turned scraps into sculpture. As a teenager he helped sculptor Heri Bartscht weld and cast bronze in North Oak Cliff, then stayed on as an apprentice.',
-    'After years in local shops, including Dallas Metalsmiths, he went independent in 1980. He wanted work he could manage largely with his own hands. Architects began asking him to help decide how a piece should look as well as how to make it.',
-    'The Texas Sculpture Garden credits him with architectural work for the Meyerson Symphony Center and SMU’s Bridwell Library. Back on Hardwick, the June 1997 phone book had a new way of introducing him. “Metals Company” had become “Metals Craftsman.” That same title and street number were still in print in January 2007.'
+  artists:[
+    'Linnea Glatt and her husband, James “Jim” Cinquemani, live and work at 2412 Hardwick Street. The October 1983 Yellow Pages listed James Cinquemani Metals Company at this address. The rest of the story stretches from a farmhouse attic to a downtown plaza.',
+    'Linnea’s first studio was the attic of her family’s North Dakota farmhouse. She photographed the piles of stone and stacks of hay out in the fields. In the 1970s, she began to give those shapes weight and volume in cast sand.',
+    'Jim remembers a different kind of drawing surface. His grandfather drew cartoons on a white porcelain kitchen table. Before supper, his grandmother wiped them away. Later, in his father’s tool and die shop, Jim learned to weld and stayed after work to make sculptures from the scraps.',
+    'The University of Dallas figures in both stories. Linnea earned her master’s degree there. Jim was still at Sunset High School when a prize at a university art competition introduced him to sculptor Heri Bartscht. A summer helping Bartscht cast bronze in North Oak Cliff grew into a two-year apprenticeship.',
+    'By 1982, Linnea had built a room without a roof at Richland College, where she taught. In <em>A Place to Gather</em>, two benches face one another between parallel walls. Sitting down with someone completes the arrangement. Jim, two years into running his own shop, was finding that architects wanted him to help design the things they asked him to build.',
+    'In 1988, the couple joined artist Brad Goldberg and a team of landscape architects to design <em>Mimi’s Garden</em> at the Dallas Arboretum. Of all the commissions Jim recalls in his account of his career, this is the one he singles out for the pleasure of designing something together.',
+    'Four years later, a drawing of Linnea’s began to move. She credits Jim with encouraging her to try it. For <em>Harrow</em> at Lubben Plaza, they designed and built a mechanism that carries a steel cone around a bed of sand once a day. Linnea put seats nearby. Stay long enough and you can see the grooves change.',
+    'Jim’s work found its way into the Meyerson Symphony Center and SMU’s Bridwell Library. AIA Dallas honored him with its Craftsman Award in 1991. Linnea’s public commissions took her as far as Phoenix and San Francisco. Her work entered the Dallas Museum of Art collection, and in 2004 the Dallas Center for Contemporary Art gave her its Legend Award.',
+    'Even working separately, Linnea and Jim have both made sculptures that change in ways they can’t quite predict. For <em>Arbor</em> in 2001, Jim bent rods into a grid for vines to climb. He was interested in the moment a plant ventures off the path he made for it.',
+    'In 2023, for <em>Of Moth and Rust</em> at the Nasher Sculpture Center, Linnea drew circles on four plates of steel and let the metal rust. She could choose the shape, but the colors would be a surprise. Behind the plates hung a white cotton curtain, stained along the hem. A familiar object from home had found its way into the gallery.'
   ]
 };
 const moreRecords={
@@ -113,8 +129,11 @@ const moreRecords={
   warehouses:['1979','Two warehouses in one day','On June 8 the city recorded warehouses at 2333 and 2335 Hardwick. One entry names Big State Waterproofing, the other Bredow-Bruner.','In June 1981 a warehouse entry followed at 2334. The dates mark certificates of occupancy. The walls of those buildings may have gone up long before the paperwork.',[23],'area'],
   store:['1980','A small store at 2410','The city’s entry for July 23 names Patricia Hunsucker and classifies the use at 2410 Hardwick as a general merchandise or food store of 3,500 square feet or less.','That number is the upper limit of a city category, not a measurement of the shop. The certificate adds a retail use at the first number in Warren’s old range, twenty-four years after his grocery appeared there. It does not establish continuous operation.',[22,16,5],'area'],
   press:['1985','PDQ Press at 2335','An occupancy record dated March 13 puts PDQ Press at 2335, the same number assigned to a warehouse in 1979. The business is still listed there in the December 1993 Yellow Pages.','A customer could find a printer and a metalworker within one block of each other.',[23,24,25,7],'area'],
-  harrow:['1992','A clock drawn in sand','At Lubben Plaza downtown, Linnea Glatt’s sculpture Harrow traces circles through sand. Its steel cone makes one circuit in twenty-four hours. A visitor in a hurry might easily miss that anything is moving.','Glatt and Jim Cinquemani designed the moving parts together. A motor rated at just one-fortieth of a horsepower drives the work, with three safeguards to stop it if something blocks its path. The Nasher credits Cinquemani with encouraging Glatt to make the drawing move. These accounts describe the collaboration without identifying the fabrication site.',[40,41],'work'],
-  arbor:['2001','A framework for vines','In Arbor, a commission for the Texas Sculpture Garden, a grid of metal rods bends and turns. Vines can follow those curves for a while and then escape the pattern.','Cinquemani compared the plant’s growth with the way people learn from the structures around them and eventually find their own paths. The garden’s photographs show the piece at its destination. Where each part was made is unrecorded here.',[39],'work'],
+  gather:['1982','A Place to Gather','Linnea Glatt set her first permanent outdoor work apart from the busiest paths at Richland College. Two grassy banks close off the ends of an open-air room. Each of its two walls rises eight feet.','A visitor sitting on one bench sees the other bench across the way. The openings in the walls frame what is happening outside. The Dallas Museum of Art’s Kimbrough Fund helped Linnea build the work on the campus where she taught from 1974 to 1984.',[40,46],'work'],
+  mimi:['1988','Mimi’s Garden','At the Dallas Arboretum, Linnea Glatt and James Cinquemani joined Brad Goldberg as the three artists on the design team for Mimi’s Garden. They worked with landscape architects Boyd, Heidrick, Armstrong, Berger.','The garden appears twice in the couple’s own accounts. Linnea lists it among her permanent installations. Jim describes what the commission meant to him, calling it “pure design collaboration.”',[38,46,50],'work'],
+  harrow:['1992','Harrow','The name of Linnea Glatt’s sculpture comes from a farm implement that breaks up soil. In downtown Dallas, raised bands on a steel cone draw rings in sand. The track measures thirty feet across.','Linnea and James Cinquemani worked out how to move the cone with a motor rated at just one-fortieth of a horsepower. By the time of its 2019 restoration, the conservancy estimated that the sculpture had traveled more than 110 miles without leaving Lubben Plaza.',[48,49,40,41],'work'],
+  arbor:['2001','Arbor','James Cinquemani gave climbing plants a place in the Texas Sculpture Garden in Frisco. Look at the photographs and follow one metal rod. Even before a plant takes hold, its twists and turns suggest a growing vine.','In his account of Arbor, Jim compares those first tendrils to the ways people learn from their families. As a vine grows, it begins to find a course of its own, usually within reach of the structure that supported it.',[39,51],'work'],
+  rust:['2023','Of Moth and Rust','Linnea Glatt placed four steel squares on the floor of the Nasher Public gallery, aligned with the points of the compass. She used salt, vinegar, water, peroxide and even sweat to coax color out of the steel.','Rust stained the bottom of a cotton curtain as well. Follow the edge of that cloth and then look back at the circles. The same process that drew a sharp boundary on metal crept unevenly up the fabric. In the accompanying film, Linnea talks about letting go of control over the finished work.',[47,52,46],'work'],
   gallery:['2009','Paintings at 2335','D Magazine sent readers to 2335 Hardwick to see The Naturalists at Haley-Henman Gallery. Sunny Jacquet was one of four painters in the show.','The city’s district report records the gallery’s departure in 2012 and the opening of the Salon on Bishop in the former gallery space in 2013. A photograph in that report shows the storefront from the street.',[34,35],'area'],
   housing:['2015–16','New neighbors on Commerce','In 2015, 444 West Commerce gained 252 apartments and retail space. The following year Alta Yorktown added another 226 apartments at 660 Yorktown.','Those two projects brought 478 apartments to streets near the little shops and warehouses of Hardwick. The city’s project register records their completion and size, without telling us who moved in.',[36],'area'],
   beckley:['2024','Homes on North Beckley','The city’s district report lists Modera Trinity at 2350 North Beckley as complete in 2024, with 204 apartments and 3,925 square feet of retail space.','Compare that entry with the 2005 planning study. Planners used Hardwick as the western boundary of a roughly hundred-acre area that they described as industrial. They pictured new housing near Beckley nearly two decades before this entry appeared.',[33,37],'area']
@@ -150,11 +169,11 @@ const walks = [
     'That September the Dallas–Fort Worth Turnpike was dedicated. By November 8, the authority had already counted a million patrons. A motorist could now make the trip without passing the market corner. The city’s history of Fort Worth Avenue traces the decline of the old roadside trade to that shift in traffic.',
     'The records grow thin for the next two decades. When the city’s occupancy index picks up the story on June 8, 1979, it lists two warehouses on Hardwick on the same day. Big State Waterproofing was at 2333 and Bredow-Bruner at 2335. In 1981 the city recorded a warehouse at 2334, the old ice cream address.'
   ]},
-  {id:'makers',short:'Metal and print',era:'1983–2007',title:'What a metalworker could make',refs:[6,7,38,40,41,39,24,25,43,26,27],copy:[
-    'James Cinquemani was one of several makers on the street. In 1985, the occupancy index puts PDQ Press at 2335. The printer still appears in the 1993 Yellow Pages. Across the street at 2334, the 1994–95 White Pages list A & A Sheet Metal. A decade later, that firm was still taking calls at the same address.',
-    'For a sense of the range of work behind the words “custom metal fabricators,” follow Cinquemani across the river to Lubben Plaza at Young and Market. In 1992, artist Linnea Glatt installed <em>Harrow</em> there. A giant steel cone rolls through a bed of sand on a circular track thirty feet across. It takes a full day to go around once.',
-    'Glatt and Cinquemani worked out the mechanics together. A motor of just one-fortieth of a horsepower drives the cone. Three safeguards stop it if something gets in the way. The movement is so slow that the grooves left in the sand are often easier to see than the motion itself.',
-    'A 2001 commission took a different approach to movement. For <em>Arbor</em>, Cinquemani bent metal rods into paths that climbing plants could follow, then leave behind as they grew. Both works belong to the career of the craftsman listed at 2412. Their published histories leave the exact fabrication locations open.'
+  {id:'makers',short:'Metal, ink and sand',era:'1983–2007',title:'A street of workshops',refs:[6,7,24,25,43,26,27,8,9,46,40,48,49,39],copy:[
+    'A short walk from Linnea Glatt and James Cinquemani’s place brings you to the former address of a print shop. In March 1985, PDQ Press appears at 2335 Hardwick, the address of a warehouse six years earlier. It was still in the Yellow Pages in 1993.',
+    'Across the street at 2334, where Joy Ice Cream once shared an address with a refrigeration service, the 1994–95 White Pages list A & A Sheet Metal. A decade later, the firm was still taking calls there. At 2412, the name in the phone book changed from James Cinquemani Metals Company to James Cinquemani Metals Craftsman. That wording lasted at least through 2007.',
+    'For a glimpse of what the directories leave out, look at Judith Segura’s 1992 photograph of Linnea and Jim installing <em>Harrow</em> across the river at Young and Market. The 1986–87 phone book lists Jim under metal fabrication. To find Linnea’s name alongside his, you could look at the credits for the garden they designed with Brad Goldberg at the Dallas Arboretum.',
+    'The cone at Lubben Plaza moves so slowly that someone crossing the plaza on a lunch break might swear it stood still. When conservators worked on it in 2019, they estimated that it had already made some six thousand trips around its track.'
   ]},
   {id:'neighbors',short:'New neighbors',era:'2005–24',title:'A gallery on the warehouse block',refs:[33,34,35,36,37,0],copy:[
     'In 2005, Dallas planners drew a line down Hardwick. They used the street as the western edge of an area they called West Commerce Riverside, about a hundred acres between the railroad, the levees and Interstate 30. Their description of the existing district was industrial. Their drawings imagined shops, entertainment and new housing near Beckley.',
@@ -173,9 +192,21 @@ function currentStop(){
   for(let j=0;j<stops.length;j++)if(stops[j].getBoundingClientRect().top<innerHeight*.36)i=j;
   jumpLinks.forEach((el,j)=>{if(i===j)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')});
 }
-const chapterKeys=['market','mercantile','gap','metals'];
-const recordKeys=['bridge','henry','foundry','market','building','mercantile','warren','grocery','neon','turnpike','warehouses','store','certificate','metals','press','fabrication','harrow','craftsman','arbor','last','gallery','housing','beckley'];
+const chapterKeys=['market','mercantile','gap','artists'];
+const selectedWorks={gather:'Linnea Glatt',mimi:'Glatt, Cinquemani & team',harrow:'Glatt with Cinquemani',arbor:'James Cinquemani',rust:'Linnea Glatt'};
+function artistsChapter(){
+  const photo='<a class="installation" target="_blank" rel="noopener noreferrer" href="'+sources[48][2]+'"><span>See Linnea and Jim installing <em>Harrow</em> ↗<small>Photograph by Judith Segura, 1992</small></span></a>';
+  const works=Object.entries(selectedWorks).map(([key,credit])=>{
+    const [year,title]=entries[key];
+    return '<button class="piece" data-open="'+key+'"><time>'+year+'</time><span>'+title+'<small>'+credit+'</small></span>'+icon('plus')+'</button>';
+  }).join('');
+  return '<article id="artists"><div class="label">Home and studio &nbsp; / &nbsp; 2412 Hardwick</div><h2>Linnea &amp; Jim</h2>'+
+    story.artists.map((para,i)=>(i===5?'<h3>Drawing in sand</h3>':i===7?'<h3>Steel, vines and rust</h3>':'')+'<p>'+para+'</p>'+(i===6?photo:'')).join('')+
+    '<div class="works"><h3>Selected works</h3>'+works+'</div><button class="notes" data-open="artists">'+icon('stack')+'Sources for Linnea and Jim</button></article>';
+}
+const recordKeys=['bridge','henry','foundry','market','building','mercantile','warren','grocery','neon','turnpike','warehouses','store','gather','certificate','metals','press','fabrication','mimi','harrow','craftsman','arbor','last','gallery','housing','rust','beckley'];
 $('#chapters').innerHTML=chapterKeys.map(key=>{
+  if(key==='artists')return artistsChapter();
   const [year,title,intro]=entries[key];
   return '<article><div class="label">'+year+'</div><h2>'+title+'</h2>'+story[key].map(t=>'<p>'+t+'</p>').join('')+'<button class="more" data-open="'+key+'">'+(key==='gap'?'Examine the clues':'Read the record')+icon('plus')+'</button></article>';
 }).join('');
@@ -256,6 +287,9 @@ function details(key){
     title=section.title;
     tag='Sources · '+section.era;
     content=links(section.refs);
+  }else if(key==='artists'){
+    title='Linnea Glatt & James Cinquemani';tag='Artists · 2412 Hardwick';
+    content='<p>The account of their shared home and work at 2412 comes from the contributor to this archive. The telephone directories document Jim’s business here. The artists and museums describe their work and where it was exhibited.</p>'+links(artistSources)+'<h3>On Hardwick Street</h3>'+links([6,7,8,45,9]);
   }else if(key==='sources'){
     tag='Archive';title='Sources & credits';
     content='<p>Each chapter links to its own sources. The city directories and phone books below come from the University of North Texas Libraries’ Portal to Texas History. Links open in a new tab.</p>'+
@@ -263,7 +297,7 @@ function details(key){
       '<h3>Hardwick and West Commerce</h3>'+links([10,11,12,1,13,14,44,2,3,15,16,17,18,20,4,19,21,42])+
       '<h3>Occupancy records</h3>'+links([23,22,5,24,43])+
       '<h3>Telephone directories</h3>'+links([6,7,25,26,8,45,27,9])+
-      '<h3>Metalwork and public art</h3>'+links([38,39,40,41])+
+      '<h3>Linnea Glatt & James Cinquemani</h3>'+links(artistSources)+
       '<h3>Neighborhood history</h3>'+links([28,29,30,31,32,33,34,35,36,37]);
   }else{
     const p=photos[frame];
@@ -310,6 +344,10 @@ function paint(){
     a.classList.toggle('past',r.bottom<h*.45);
   });
   scenes.forEach((s,i)=>s.classList.toggle('active',i===best));
+  if(best===3&&!reduce.matches){
+    const r=articles[3].getBoundingClientRect();
+    scenes[3].style.setProperty('--drift',(Math.max(0,Math.min(1,(h-r.top)/(h+r.bottom-r.top)))*32-16)+'%');
+  }
 }
 function refresh(){
   document.body.classList.toggle('motion',!reduce.matches);
