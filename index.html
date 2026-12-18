@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f4ef">
+<title>2412 Hardwick Street · Dallas, Texas</title>
+<meta name="description" content="Explore a West Dallas address through Arthur Rothstein’s photographs, city directories and the story of a metals workshop.">
+<link rel="preload" as="image" href="market.jpg">
+<link rel="stylesheet" href="style.css">
+<script src="archive.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="house" viewBox="0 0 44 32"><path d="M2 29V13L14 5l12 8v16M14 5h19l9 8v16H2M26 13h16M6 29V16h15v13M6 20h15M13.5 20v9M30 29V17h8v12M30 21h8M12 12h4"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M3 8h18v13H3zM5 5h14M7 2h10M10 12h4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v.5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<header><a class="brand" href="#home"><svg><use href="#house"/></svg>Hardwick Archive</a>
+<nav><a href="#story">The Story</a><a href="#timeline">Timeline</a><button class="archive" data-open="sources"><svg><use href="#stack"/></svg>Sources</button></nav>
+<div id="progress"></div></header>
+<main>
+<section id="home" aria-label="Photographs of West Dallas in 1942">
+<div class="screen">
+<div id="images"><img class="on" src="market.jpg" alt="The Motor In Market at West Commerce and Hardwick in 1942"></div>
+<div class="shade"></div>
+<div id="title"><div class="place label">Dallas, Texas</div>
+<h1>2412 Hardwick <em>Street</em></h1></div>
+<div id="spots"></div>
+<div class="controls">
+<button class="credit" data-open="photo"><svg><use href="#info"/></svg><span aria-live="polite" id="caption">Motor In Market, 1942</span></button>
+<a href="#story" class="scroll"><span></span>Scroll to explore</a>
+<div class="change"><span id="count">01</span><span class="rule"></span>04
+<button id="prev" class="round" aria-label="Previous photograph"><svg><use href="#chev"/></svg></button>
+<button id="next" class="round" aria-label="Next photograph"><svg><use href="#chev"/></svg></button>
+<button id="full" class="round" aria-label="Enlarge photograph"><svg><use href="#expand"/></svg></button></div>
+</div>
+</div>
+</section>
+<section id="story" aria-label="The story of 2412 Hardwick">
+<div class="stage" aria-hidden="true">
+<div class="scene active"><img src="corner.jpg" alt=""><small>West Commerce at Hardwick &nbsp; / &nbsp; Arthur Rothstein, 1942</small></div>
+<div class="scene paper"><div class="slip"><b>Dallas City Directory</b><i>General Merchandise · Retail</i><strong>Carpenter Mercantile Co</strong><mark>2412 Hardwick av</mark><small>1955 &nbsp; / &nbsp; Directory excerpt, reset in type</small></div></div>
+<div class="scene gap"><img src="dallas.jpg" alt=""><div>1956<br><i>1982</i></div><small>Looking toward downtown Dallas, 1942</small></div>
+<div class="scene metal"><div class="plate">James<br>Cinquemani<small>Metals Craftsman</small></div><small>Lettering inspired by the 1997 listing</small></div>
+</div>
+<div id="chapters"></div>
+</section>
+<section id="timeline">
+<div class="label">The records</div>
+<h2>Timeline</h2>
+<div class="filters" role="group" aria-label="Filter timeline"><button aria-pressed="true" data-filter="all">All records</button><button data-filter="direct" aria-pressed="false">2412 only</button><button data-filter="area" aria-pressed="false">Nearby</button></div>
+<div id="rows"></div>
+</section>
+</main>
+<footer><a href="#home" class="brand"><svg><use href="#house"/></svg>Back to top</a><button data-open="sources">Sources &amp; credits</button></footer>
+<dialog aria-labelledby="panelTitle" id="panel"><div class="panelbar"><div class="label" id="tag"></div><button class="round close" aria-label="Close details"><svg><use href="#plus"/></svg></button></div><div id="details"></div></dialog>
+<dialog id="viewer" aria-label="Full photograph"><button class="round close" aria-label="Close photograph"><svg><use href="#plus"/></svg></button><img alt=""><div><button class="round" aria-label="Previous image"><svg><use href="#chev"/></svg></button><span></span><button class="round" aria-label="Next image"><svg><use href="#chev"/></svg></button></div></dialog>
+<noscript>Enable JavaScript to explore the photographs and the Dallas directories.</noscript>
+</body></html>
