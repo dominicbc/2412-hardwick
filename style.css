@@ -425,3 +425,11 @@ figure[data-art=metal] img{max-width:320px}
 .archiveLinks a{display:block;text-align:left;padding:15px 0;border-top:1px solid #cdc4b4}
 .archivePhoto:hover,.archiveLinks a:hover{color:var(--red)}
 @media(max-width:700px){.photoGrid,.archiveLinks{grid-template-columns:1fr}.photoArchive,.panorama{padding:35px 25px}header nav a[href="#photos"]{display:none}}
+
+/* Editorial introduction */
+.feature .introduction{background:#f8f4ea;padding-top:clamp(88px,10vw,170px);padding-bottom:clamp(75px,9vw,145px);border-bottom:1px solid #4c382b30}
+.feature .introduction h2{font-size:clamp(3rem,5.35vw,6.2rem);max-width:11ch}
+.feature .intro-location{font:500 .85rem/1.7 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#786253;margin-top:42px}
+.intro-next{justify-content:flex-start;gap:14px;min-height:44px;color:var(--red);font:600 .9rem/1.4 Arial,sans-serif}
+.intro-next span{font-size:1.25rem}
+@media(max-width:850px){.feature .introduction{padding-top:62px;padding-bottom:56px}.feature .intro-location{margin-top:22px}.feature .introduction h2{max-width:14ch}}
