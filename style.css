@@ -60,7 +60,6 @@ em{font-weight:400}
 .scene.active{opacity:1;transform:scale(1)}
 .scene img{position:absolute;width:100%;height:100%;object-fit:cover;filter:sepia(.16);z-index:-1}
 .scene>small{position:absolute;bottom:0;padding:4rem 2rem 2rem;background:linear-gradient(transparent,#0009);width:100%;color:white;text-align:center;font-size:.84rem}
-.paper{background:radial-gradient(ellipse at top left,#c8b69c,#7a6b55);color:#332d20}
 .slip{width:78%;background:#f9f2dc;padding:7% 6%;box-shadow:4px 14px 40px #19151055;transform:rotate(-5deg);font:clamp(1.25rem,2.3vw,3.75rem)/1.2 var(--serif)}
 .slip b,.slip i{display:block;text-align:center}
 .slip b{font-size:1.17em;text-transform:uppercase;letter-spacing:-.055em;border-block:4px double;padding:8px 0}
@@ -325,19 +324,6 @@ figure[data-art=metal] img{max-width:320px}
 .record mark{background:linear-gradient(90deg,#edcd85 50%,transparent 50%) right/200%;transition:background-position 1s .45s}
 .record.seen mark{background-position:left}
 #block,#artists{background:#ede7da}
-.atlas,.parallel{display:grid;grid-template-columns:1fr 1fr;gap:6vw;width:min(89%,1300px);margin:auto;padding-bottom:6vw}
-.plan{position:sticky;top:16vh;align-self:start}
-#years{display:flex;justify-content:space-between;gap:3px}
-#years button{font-size:clamp(.72rem,1.08vw,1rem);border-bottom:3px solid transparent}
-#years button[aria-pressed=true]{border-color:currentColor;color:#211e16}
-#streets{display:grid;grid-template-columns:1fr 40px 1fr;grid-template-rows:1fr 36px 1fr 1fr;height:48vh;min-height:260px;background:repeating-linear-gradient(90deg,#ded6c5 0 42px,#cfc6b2 43px 44px);margin:10px 0;align-items:center}
-#streets span,#streets b{display:grid;place-items:center;background:var(--paper);align-self:stretch;font:bold .67rem Arial;letter-spacing:.18em;text-transform:uppercase}
-#streets span{grid-area:1/2/5/3;writing-mode:vertical-rl;width:100%;padding-bottom:4rem;align-content:center;justify-content:end}
-#streets b{grid-area:2/1/3/4;z-index:1}
-#streets button{justify-self:center;padding:9px;margin:4px;background:#70371f;color:white;animation:fade .45s both}
-.plan small{display:block;font-weight:400;letter-spacing:.03em;text-transform:none;color:#625849}
-#walks section{min-height:70vh;padding:6vh 0;border-top:1px solid #382d2338;scroll-margin-top:16vh}
-#walks p,.parallel p{font-size:clamp(1.13rem,1.35vw,1.31rem)}
 .parallel>div{border-top:1px solid #aa9676;padding-top:1rem}
 #portfolio{padding:7vw 6vw;background:#332e26}
 #pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2vw}
@@ -352,11 +338,6 @@ figure[data-art=metal] img{max-width:320px}
 @keyframes rise{from{transform:translateY(32px);opacity:.22}}
 }
 @media(max-width:850px){
-.atlas,.parallel{display:block}.plan{top:62px;background:#ede7da;z-index:2;padding:5px 0 10px}
-#streets{height:25svh;min-height:170px;grid-template-rows:1fr 24px 1fr 1fr;margin:0 0 5px}
-#streets span{padding-bottom:8px;font-size:.56rem}
-#streets button{font-size:.74rem;padding:6px;min-height:36px}
-#walks section{scroll-margin-top:calc(25svh + 160px);padding:40px 0}
 #pieces{grid-template-columns:1fr 1fr;gap:2rem 1rem}
 #title h1{white-space:normal;font-size:min(14vw,11svh);max-width:95%;margin:1.5rem auto}
 #title h1 em{display:inline}
@@ -374,3 +355,59 @@ figure[data-art=metal] img{max-width:320px}
 #pieces{margin-top:2rem}
 #portfolio .byline{color:#ffd5b6;margin-top:2rem}
 @media(max-width:850px){#streets span{writing-mode:vertical-rl;font-size:9px;letter-spacing:.06em}#years button{font-size:min(3vw,14px)}}
+.spread,.intro3,.atlas3{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:clamp(44px,8vw,155px);align-items:start}
+.spread,.intro3,#block,#portfolio,.parallel{width:100%;padding:clamp(74px,9vw,154px) max(7vw,(100vw - 1480px)/2);margin:0}
+.spread+.spread,.intro3{border-top:1px solid #4c382b30}
+.tint,#artists{background:#efe9dc}
+.feature .spread p,.parallel p,.feature #block p{font-size:clamp(1.15rem,1.52vw,1.46rem);line-height:1.7;margin:0 0 1.4em;max-width:36em}
+.feature .copy .lead,.intro3 .lead{margin:0 0 1em;font:normal clamp(1.8rem,2.6vw,3rem)/1.22 var(--serif)}
+.feature .spread h2,.intro3 h2{font-size:clamp(3rem,5.35vw,6.6rem);line-height:1.02;letter-spacing:-.05em}
+.feature .print{display:block;width:100%;padding:0;text-align:left;font:normal .85rem/1.5 Arial}
+.print img{width:100%;display:block;margin-bottom:12px}
+.feature .record{padding:2rem 1rem;font-size:clamp(.95rem,1.6vw,1.55rem);overflow-wrap:anywhere}
+.folio{font:italic 6vw/1.05 var(--serif);color:#b1a690}
+.folio i{display:block;color:var(--red)}
+#artists .intro3>p{grid-column:2;grid-row:1/3}
+.intro3{row-gap:0;padding-bottom:0}
+.parallel{padding-top:3vw}
+.feature .byline{margin:1em 0 2em}
+#block{background:#e9eee9;isolation:isolate}
+#block>p{max-width:58em}
+.atlas3{grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:4vw}
+#years{display:flex;flex-wrap:wrap;gap:8px;margin:2rem 0}
+#years button{padding:10px 18px;border:1px solid #b5bdb6;border-radius:30px;font-size:.96rem;color:#25423c}
+#years button[aria-pressed=true],#years button:hover{color:white;background:#234b42;text-decoration:none}
+#geo{height:clamp(425px,55vh,650px);width:100%;background:#deded9;z-index:0;border-radius:10px;overflow:hidden;box-shadow:0 2px 16px #26342214}
+#geo a{display:inline-block}
+#geo .leaflet-control a{padding:0}
+#geo .leaflet-control-zoom a{display:block}
+#geo svg{width:auto;height:auto;stroke:none;fill:currentColor}
+#geo .leaflet-control-attribution svg{display:none}
+.location span,#places b{display:grid;place-items:center;color:white;background:#943c1b;font:bold 16px Arial;border-radius:50%;width:34px;height:34px}
+.location span{position:relative;margin:2px auto;border:2px solid white;box-shadow:0 3px 8px #0006}
+.location span:after{content:"";position:absolute;top:28px;border-top:11px solid #943c1b;border-inline:6px solid transparent}
+.location:hover span,.location:focus span{background:#1d443d}
+#places h3{font-size:clamp(2rem,3vw,3.3rem);margin-bottom:1.4rem}
+#places button{width:100%;display:grid;grid-template-columns:36px 1fr auto;gap:14px;padding:16px 0;border-top:1px solid #33423840;color:#24261d;font:normal 1.35rem/1.2 var(--serif)}
+#places small{display:block;font:normal .9rem/1.5 Arial;color:#525b50;margin-top:5px}
+.mapfoot{display:flex;justify-content:space-between}
+.mapfoot a,#block .mapfoot button{font:500 .86rem Arial;color:#26443b}
+#walks details{border-top:1px solid #33423840;margin-top:24px}
+#walks summary{cursor:pointer;padding:22px 0;font-weight:600}
+@media(max-width:850px){
+.spread,.intro3,.atlas3,.parallel{display:block}
+.spread,.intro3,#block,#portfolio,.parallel{padding:62px clamp(24px,7.5vw,60px)}
+#artists .intro3{padding-bottom:0}.parallel{padding-top:26px}
+.margin{margin-bottom:32px}.folio{display:none}
+#years{gap:5px}#years button{font-size:.81rem;padding:7px 10px}
+#geo{height:380px}#places{margin-top:20px}
+.feature .spread h2,.feature h2{font-size:clamp(2.6rem,9vw,4rem);margin:20px 0 26px}
+#pieces{gap:28px 15px}
+}
+
+@media(min-width:851px){.parallel{display:grid;grid-template-columns:1fr 1fr;gap:7vw}}
+.feature #block{padding-top:42px;padding-bottom:65px}
+#block h2{font-size:clamp(2.4rem,4vw,4.6rem);margin:10px 0 18px}
+.feature #block>p{font:normal 1rem/1.5 Arial;margin-bottom:12px}
+#years{margin:14px 0 20px;scroll-margin-top:80px}
+@media(max-width:850px){#years button{font-size:.8rem;padding:7px 10px}#block h2{font-size:2.4rem}}

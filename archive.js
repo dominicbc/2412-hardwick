@@ -315,7 +315,7 @@ const walks = [
 walks[0].copy[1]='Three years earlier, the city directory had listed only “Jones Edw.” at 2314 Hardwick. By 1939 it identified Jones as a minister and listed the church there, opposite the foundry at 2311.';
 entries.press[3]+=' By 1994–95 the White Pages listed A & A Sheet Metal across the street at 2334.';
 entries.press[4]=walks[3].refs;
-entries.henry[3]+=' The directory also placed Louis Roulain at 2410.';
+
 const portfolioBase='https://www.linneaglatt.com/public-works-/';
 const cdn='https://d3zr9vspdnjxi.cloudfront.net/sites/linn2148/';
 const art={
@@ -340,23 +340,48 @@ entries.metal=['Selected work','Architectural metalwork','James Cinquemani’s c
 const works={gather:'Linnea Glatt',mimi:'Glatt, Cinquemani, Goldberg & team',metal:'James Cinquemani',harrow:'Linnea Glatt with Jim Cinquemani',arbor:'James Cinquemani',rust:'Linnea Glatt'};
 $('#pieces').innerHTML=Object.keys(works).map(k=>'<button data-open="'+k+'">'+(art[k]?'<img loading="lazy" alt="" src="'+art[k][0]+'">':'<span class="pattern '+k+'"></span>')+'<small>'+entries[k][0]+' &nbsp; ＋</small><strong>'+entries[k][1]+'</strong>'+works[k]+'</button>').join('');
 const locations=[
-[[0,'2311 · Foundry','foundry'],[1,'2314 · Church','foundry'],[5,'2410 · Roulain','henry']],
-[[2,'301 · Bull Calf Stand','stand'],[3,'300 · Market','market'],[4,'2425 · Carpenter','market'],[5,'2412 · Mercantile','mercantile']],
-[[0,'2345–47 · Neon','neon'],[1,'2334 · Joy Ice Cream','neon'],[3,'2400 block · Warren’s','warren'],[5,'2424 · Grocery','grocery']],
-[[0,'2335 · PDQ Press','press'],[1,'2334 · Sheet metal','press'],[5,'2412 · Metals shop','metals']],
-[[0,'2335 · Gallery','gallery'],[2,'West · Apartments','housing'],[3,'Beckley · Housing','beckley'],[5,'2412 · Studio','artists']]];
-$('#years').innerHTML=walks.map((w,i)=>'<button data-era="'+i+'">'+w.era+'</button>').join('');
-$('#walks').innerHTML=walks.map((w,i)=>'<section id="walk-'+w.id+'"><div class="kicker">'+w.era+'</div><h3>'+w.title+'</h3>'+w.copy.filter((_,j)=>![[0,0],[1,1],[3,3],[4,3]].some(([a,b])=>a===i&&b===j)).map(x=>'<p>'+x+'</p>').join('')+'<button data-open="refs-'+w.id+'">Sources ＋</button></section>').join('');
-let era=-1;
-function setEra(i){
- if(era===i)return;era=i;
- all('[data-era]').forEach((a,j)=>a.setAttribute('aria-pressed',i===j));
- $('#streets').innerHTML='<span>Hardwick</span><b>West Commerce</b>'+locations[i].map(([pos,label,key])=>'<button style="grid-area:'+([1,1,3,3,4,4][pos])+'/'+(pos%2?3:1)+'" data-open="'+key+'">'+label+' ＋</button>').join('');
+[[32.77339,-96.82638,'Louis Roulain','2410 Hardwick','henry'],[32.77247,-96.82688,'Federal Pipe & Foundry','2311 Hardwick','foundry'],[32.77254,-96.82640,'Church of God in Christ','2314 Hardwick','foundry']],
+[[32.77432,-96.82640,'Motor In Market','300 West Commerce','market'],[32.77384,-96.82702,'Bull Calf Stand','301 West Commerce','stand'],[32.77355,-96.82637,'Carpenter Mercantile','2412 Hardwick','mercantile']],
+[[32.77368,-96.82636,'Carpenter’s grocery','2424 Hardwick','grocery'],[32.77334,-96.82640,'Warren’s Grocery','2410–24 Hardwick','warren'],[32.77308,-96.82692,'Neon sign shops','2345 and 2347 Hardwick','neon'],[32.77294,-96.82634,'Joy Ice Cream','2334 Hardwick','neon']],
+[[32.77355,-96.82637,'Cinquemani Metals','2412 Hardwick','metals'],[32.77296,-96.82692,'PDQ Press','2335 Hardwick','press'],[32.77294,-96.82634,'A & A Sheet Metal','2334 Hardwick','press']],
+[[32.77355,-96.82637,'Home and studio','2412 Hardwick','artists'],[32.77296,-96.82692,'Haley-Henman Gallery','2335 Hardwick','gallery'],[32.77319,-96.82225,'Modera Trinity','2350 North Beckley','beckley']]];
+let map,layer,era=0;
+const years=$('#years');
+years.innerHTML=walks.map((w,i)=>'<button data-era="'+i+'">'+w.era+'</button>').join('');
+function recenter(){
+ if(!map)return;
+ map.invalidateSize();
+ map.fitBounds(locations[era].map(a=>a.slice(0,2)),{maxZoom:18,paddingTopLeft:[54,70],paddingBottomRight:[45,40],animate:false});
 }
-const stops=all('#walks section');
-all('[data-era]').forEach((a,i)=>a.onclick=()=>{stops[i].scrollIntoView({behavior:'instant'});setEra(i)});
+function setEra(i){
+ era=i;const w=walks[i];
+ all('[data-era]').forEach((a,j)=>a.setAttribute('aria-pressed',i===j));
+ $('#places').innerHTML='<div class="kicker">'+w.era+'</div><h3>'+w.title+'</h3>'+locations[i].map(([lat,lng,name,address,k],n)=>'<button data-open="'+k+'"><b>'+(n+1)+'</b><span>'+name+'<small>'+address+'</small></span>＋</button>').join('');
+ $('#walks').innerHTML='<details><summary>Read more about '+w.era+'</summary>'+w.copy.map(x=>'<p>'+x+'</p>').join('')+'<button data-open="refs-'+w.id+'">Sources ＋</button></details>';
+ if(!map)return;
+ layer.clearLayers();recenter();
+ locations[i].forEach(([lat,lng,name,address,k],n)=>{
+ const icon=L.divIcon({className:'location',html:'<span>'+(n+1)+'</span>',iconSize:[40,46],iconAnchor:[20,44]});
+ const m=L.marker([lat,lng],{icon,title:name+', '+address}).addTo(layer);
+ m.getElement().setAttribute('aria-label',name+' at '+address);
+ m.on('click',()=>details(k));
+ });
+}
+all('[data-era]').forEach((a,i)=>a.onclick=()=>{setEra(i);if(years.getBoundingClientRect().top>innerHeight*.28)years.scrollIntoView({block:'start'})});
+$('#recenter').onclick=recenter;
+setEra(0);
+const lib=document.createElement('script');
+lib.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+lib.onerror=()=>$('#geo').textContent='Map unavailable. Select any place in the list to read its history.';
+lib.onload=()=>{
+ map=L.map('geo',{scrollWheelZoom:false,zoomControl:true,attributionControl:true,dragging:!L.Browser.mobile||L.Browser.touch,zoomSnap:.5});
+ layer=L.layerGroup().addTo(map);
+ setEra(era);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);
+ new ResizeObserver(recenter).observe($('#geo'));
+};
+document.head.append(lib);
 function currentStop(){
- let idx=0;stops.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.55+100)idx=i});setEra(idx);
  let f=0;all('.frames div').forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.67)f=i});
  all('.still img').forEach((img,i)=>img.classList.toggle('focus',i===f));
 }
