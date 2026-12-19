@@ -201,40 +201,6 @@ const entries = {
     "Nearly two decades earlier, Dallas planners had proposed housing near Beckley as part of a plan for an industrial area bounded on the west by Hardwick.",
     [33,37], "area"]
 };
-const story = {
-  "market": [
-    "In 1955, Willis S. Carpenter sold general merchandise at 2412 Hardwick Street in West Dallas. Today, the address is home and studio to two artists, Linnea Glatt and James “Jim” Cinquemani.",
-    "Carpenter’s ties to the block go back at least to 1941, when the Dallas city directory listed him as manager of the Motor In Market at 300 West Commerce, on the corner of Hardwick.",
-    "In Arthur Rothstein’s 1942 photograph of the market, wooden crates reach almost to the road. The awning advertises fruit, vegetables, meat and tobacco. At the far right, a sign beside a tree marks a trailer camp.",
-    "The 1944–45 directory listed the business as the Motor-In Market & Trailer Camp. Carpenter lived nearby at 2425 Hardwick Avenue."
-  ],
-  "mercantile": [
-    "Carpenter Mercantile Company appears twice in the 1955 Dallas city directory. The alphabetical listing and the guide to general merchandise retailers give the same address, 2412 Hardwick Avenue.",
-    "A property database dates the 2,048-square-foot building to 1948, six years after Rothstein photographed the corner market. The original building permit has yet to surface.",
-    "The initials distinguish two merchants on West Commerce. William T. Carpenter ran a grocery at 701, according to the 1944–45 directory. Willis S. Carpenter, the manager at 300, was the man listed at 2412 Hardwick a decade later."
-  ],
-  "gap": [
-    "Twenty-eight years separate the 1955 listing for Carpenter Mercantile and the 1983 listing for James Cinquemani Metals Company. The records in between identify several businesses on the block, but none gives 2412 as a separate address.",
-    "The closest lead is Warren’s Grocery. The 1956 directory listed R. H. Warren’s business at 2410–24 Hardwick, a range that includes 2412. Which storefronts he used remains unclear.",
-    "A year later, the directory listed Carpenter Mercantile as a grocery at 2424. In the street guide, a vacancy at 2402 is followed immediately by Carpenter’s store. There is no separate entry for 2412.",
-    "City records show a small store at 2410 on July 23, 1980, and an indoor industrial use there on Nov. 17, 1982. The second entry names J. B. Cinquemani. It gives no opening date for the shop at 2412."
-  ],
-  "artists": [
-    "At Lubben Plaza in downtown Dallas, a steel cone takes 24 hours to draw a series of rings in the sand. Linnea Glatt conceived the sculpture, <em>Harrow</em>. She and her husband, James “Jim” Cinquemani, designed and built the mechanism that moves it.",
-    "The couple live and work across the Trinity River at 2412 Hardwick. The October 1983 Dallas Yellow Pages listed James Cinquemani Metals Company at that address.",
-    "Linnea’s first studio was the attic of her family’s North Dakota farmhouse. She photographed haystacks and piles of fieldstones. In the 1970s, those photographs inspired her first sand castings.",
-    "Jim remembers his grandfather drawing cartoons on a white porcelain kitchen table. Before supper, his grandmother wiped the drawings away. In his father’s tool and die shop, Jim learned to weld. At the end of the workday, he made sculptures from scrap metal.",
-    "Linnea earned her master’s degree at the University of Dallas. Jim was a senior at Sunset High School when he won a prize at an art competition there and met sculptor Heri Bartscht. A summer of welding and casting bronze in Bartscht’s North Oak Cliff studio led to a two-year apprenticeship.",
-    "Jim went into business for himself in 1980. His years at Dallas Metalsmiths had taught him to work from detailed specifications. Now architects wanted his help with the designs.",
-    "In 1982, Linnea built an outdoor room at Richland College, where she taught. In <em>A Place to Gather</em>, two benches face each other between parallel walls, open to the sky.",
-    "In 1988, Linnea and Jim joined artist Brad Goldberg and a team of landscape architects to design <em>Mimi’s Garden</em> at the Dallas Arboretum. Jim recalls the project with particular pride. He calls it “pure design collaboration.”",
-    "Linnea credits Jim with encouraging her to turn a drawing into a moving sculpture. In 1992, the couple installed <em>Harrow</em> at Young and Market streets. The cone moves almost imperceptibly. Raised bands leave grooves in the sand as it rolls. Linnea put seats nearby so visitors could watch.",
-    "Jim’s architectural metalwork includes pieces for the Meyerson Symphony Center and SMU’s Bridwell Library. The Dallas chapter of the American Institute of Architects honored him with its Craftsman Award in 1991.",
-    "Linnea’s public commissions took her to Phoenix and San Francisco. The Dallas Museum of Art holds her work in its permanent collection. In 2004, the Dallas Center for Contemporary Art gave her its Legend Award.",
-    "In their individual work, both artists have left room for nature to alter a design. For <em>Arbor</em>, a 2001 commission for the Texas Sculpture Garden, Jim bent metal rods into a grid for climbing vines. He was particularly interested in the point where a vine leaves the grid.",
-    "At the Nasher Sculpture Center in 2023, Linnea marked circles on four steel plates and let rust determine their colors. Behind the plates in <em>Of Moth and Rust</em> hung a white cotton curtain. Rust had crept up from the hem."
-  ]
-};
 const walks = [
   {
     "id": "crossing",
@@ -346,35 +312,57 @@ const walks = [
     ]
   }
 ];
-const panels = document.querySelector('#walks');
-const walkMenu = document.querySelector('#walkMenu');
-walkMenu.innerHTML=walks.map(w=>'<a href="#walk-'+w.id+'"><span>'+w.era+'</span>'+w.short+'</a>').join('');
-panels.innerHTML=walks.map(w=>'<section class="walk" id="walk-'+w.id+'"><div class="label">'+w.era+'</div><h3>'+w.title+'</h3>'+w.copy.map(para=>'<p>'+para+'</p>').join('')+'<button class="notes" data-open="refs-'+w.id+'" aria-label="Sources for '+w.short+'">'+icon('stack')+'Chapter sources</button></section>').join('');
-const stops=all('.walk'),jumpLinks=all('#walkMenu a');
+walks[0].copy[1]='Three years earlier, the city directory had listed only “Jones Edw.” at 2314 Hardwick. By 1939 it identified Jones as a minister and listed the church there, opposite the foundry at 2311.';
+entries.press[3]+=' By 1994–95 the White Pages listed A & A Sheet Metal across the street at 2334.';
+entries.press[4]=walks[3].refs;
+entries.henry[3]+=' The directory also placed Louis Roulain at 2410.';
+const portfolioBase='https://www.linneaglatt.com/public-works-/';
+const cdn='https://d3zr9vspdnjxi.cloudfront.net/sites/linn2148/';
+const art={
+harrow:[cdn+'bg/7613820_Harrow-2.jpg?d5127a9f12927facd45fa66522ed0763','Harrow, Lubben Plaza · 1992',portfolioBase+'harrow--1992'],
+mimi:[cdn+'bgr/7815328_Dipping-Well-Detail-JPG.jpg?211560fb2e772ba873ef9b77e9ad0f16','Dipping Well, Mimi’s Garden · 1988',portfolioBase+'mimi-s-garden--dallas-arboretum---1988'],
+gather:[cdn+'orjpg/7815394_A-Place-to-Gather.png?b18cd730fad5277fd132c919d4b10284','A Place to Gather, Richland College',portfolioBase+'a-place-to-gather--1983'],
+metal:['https://static.wixstatic.com/media/26aaf1_850df78939724291a7a0900369940f14~mv2.jpg/v1/fill/w_265,h_198,q_90,enc_avif,quality_auto/26aaf1_850df78939724291a7a0900369940f14~mv2.jpg','Selected metalwork','https://www.metalscraftsman.com/emotional']};
+function plate(k){
+ const [src,title,url]=art[k];
+ return '<a target="_blank" rel="noopener" href="'+url+'"><img loading="lazy" alt="'+title+'" src="'+src+'"><span>'+title+'<br>Portfolio of '+(k==='metal'?'James Cinquemani':'Linnea Glatt')+' ↗</span></a>';
+}
+document.addEventListener('error',e=>{if(e.target.matches?.('.feature img, #details figure img'))e.target.hidden=true},true);
+all('figure[data-art]').forEach(f=>f.innerHTML=plate(f.dataset.art));
+for(const k of ['harrow','mimi','gather']){
+ const id=sources.push([art[k][1],'Linnea Glatt · Portfolio photographs',art[k][2]])-1;
+ artistSources.push(id);entries[k][4].unshift(id);
+}
+entries.gather[0]='1982–83';
+entries.gather[3]+=' Glatt’s résumé dates the work to 1982. Her portfolio dates it to 1983.';
+entries.mimi[3]+=' Glatt’s portfolio shows a detail of the six-foot cast bronze dipping well.';
+entries.metal=['Selected work','Architectural metalwork','James Cinquemani’s commissions include work at the Meyerson Symphony Center and Bridwell Library at Southern Methodist University.','The American Institute of Architects’ Dallas chapter recognized him with its Craftsman Award in 1991. The portfolio image is a selection from his site.',[39,51,38],'work'];
+const works={gather:'Linnea Glatt',mimi:'Glatt, Cinquemani, Goldberg & team',metal:'James Cinquemani',harrow:'Linnea Glatt with Jim Cinquemani',arbor:'James Cinquemani',rust:'Linnea Glatt'};
+$('#pieces').innerHTML=Object.keys(works).map(k=>'<button data-open="'+k+'">'+(art[k]?'<img loading="lazy" alt="" src="'+art[k][0]+'">':'<span class="pattern '+k+'"></span>')+'<small>'+entries[k][0]+' &nbsp; ＋</small><strong>'+entries[k][1]+'</strong>'+works[k]+'</button>').join('');
+const locations=[
+[[0,'2311 · Foundry','foundry'],[1,'2314 · Church','foundry'],[5,'2410 · Roulain','henry']],
+[[2,'301 · Bull Calf Stand','stand'],[3,'300 · Market','market'],[4,'2425 · Carpenter','market'],[5,'2412 · Mercantile','mercantile']],
+[[0,'2345–47 · Neon','neon'],[1,'2334 · Joy Ice Cream','neon'],[3,'2400 block · Warren’s','warren'],[5,'2424 · Grocery','grocery']],
+[[0,'2335 · PDQ Press','press'],[1,'2334 · Sheet metal','press'],[5,'2412 · Metals shop','metals']],
+[[0,'2335 · Gallery','gallery'],[2,'West · Apartments','housing'],[3,'Beckley · Housing','beckley'],[5,'2412 · Studio','artists']]];
+$('#years').innerHTML=walks.map((w,i)=>'<button data-era="'+i+'">'+w.era+'</button>').join('');
+$('#walks').innerHTML=walks.map((w,i)=>'<section id="walk-'+w.id+'"><div class="kicker">'+w.era+'</div><h3>'+w.title+'</h3>'+w.copy.filter((_,j)=>![[0,0],[1,1],[3,3],[4,3]].some(([a,b])=>a===i&&b===j)).map(x=>'<p>'+x+'</p>').join('')+'<button data-open="refs-'+w.id+'">Sources ＋</button></section>').join('');
+let era=-1;
+function setEra(i){
+ if(era===i)return;era=i;
+ all('[data-era]').forEach((a,j)=>a.setAttribute('aria-pressed',i===j));
+ $('#streets').innerHTML='<span>Hardwick</span><b>West Commerce</b>'+locations[i].map(([pos,label,key])=>'<button style="grid-area:'+([1,1,3,3,4,4][pos])+'/'+(pos%2?3:1)+'" data-open="'+key+'">'+label+' ＋</button>').join('');
+}
+const stops=all('#walks section');
+all('[data-era]').forEach((a,i)=>a.onclick=()=>{stops[i].scrollIntoView({behavior:'instant'});setEra(i)});
 function currentStop(){
-  let i=0;
-  for(let j=0;j<stops.length;j++)if(stops[j].getBoundingClientRect().top<innerHeight*.36)i=j;
-  jumpLinks.forEach((el,j)=>{if(i===j)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')});
+ let idx=0;stops.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.55+100)idx=i});setEra(idx);
+ let f=0;all('.frames div').forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.67)f=i});
+ all('.still img').forEach((img,i)=>img.classList.toggle('focus',i===f));
 }
-const chapterKeys=['market','mercantile','gap','artists'];
-const selectedWorks={gather:'Linnea Glatt',mimi:'Glatt, Cinquemani & team',harrow:'Glatt with Cinquemani',arbor:'James Cinquemani',rust:'Linnea Glatt'};
-function artistsChapter(){
-  const photo='<a class="installation" target="_blank" rel="noopener noreferrer" href="'+sources[48][2]+'"><span>See Linnea and Jim installing <em>Harrow</em> ↗<small>Photograph by Judith Segura, 1992</small></span></a>';
-  const works=Object.entries(selectedWorks).map(([key,credit])=>{
-    const [year,title]=entries[key];
-    return '<button class="piece" data-open="'+key+'"><time>'+year+'</time><span>'+title+'<small>'+credit+'</small></span>'+icon('plus')+'</button>';
-  }).join('');
-  return '<article id="artists"><div class="label">Home and studio &nbsp; / &nbsp; 2412 Hardwick</div><h2>Linnea &amp; Jim</h2>'+
-    story.artists.map((para,i)=>(i===7?'<h3>Designing a garden together</h3>':i===9?'<h3>Two careers in public art</h3>':'')+'<p>'+para+'</p>'+(i===8?photo:'')).join('')+
-    '<div class="works"><h3>Selected works</h3>'+works+'</div><button class="notes" data-open="artists">'+icon('stack')+'Sources for Linnea and Jim</button></article>';
-}
+const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');reveal.unobserve(e.target)}}),{threshold:.04});
+all('.feature h2,.feature figure,.record,.parallel>div').forEach(el=>reveal.observe(el));
 const recordKeys=['bridge','henry','foundry','market','building','mercantile','warren','grocery','neon','turnpike','warehouses','store','gather','certificate','metals','press','fabrication','mimi','harrow','craftsman','arbor','last','gallery','housing','rust','beckley'];
-$('#chapters').innerHTML=chapterKeys.map(key=>{
-  if(key==='artists')return artistsChapter();
-  const [year,recordTitle]=entries[key];
-  const title=key==='market'?'From store to studio':recordTitle;
-  return '<article><div class="label">'+year+'</div><h2>'+title+'</h2>'+story[key].map(t=>'<p>'+t+'</p>').join('')+'<button class="more" data-open="'+key+'">'+(key==='gap'?'Review the records':'Read the record')+icon('plus')+'</button></article>';
-}).join('');
 $('#rows').innerHTML=recordKeys.map(key=>{
   const [year,title,,,,area]=entries[key];
   return '<button class="row" data-open="'+key+'" data-area="'+area+'"><b>'+year+'</b><span class="name">'+title+'</span><small>'+(area==='direct'?'2412 Hardwick':area==='work'?'Artwork':'Nearby')+'</small><span class="round">'+icon('plus')+'</span></button>';
@@ -469,7 +457,7 @@ function details(key){
     const [date,name,intro,body,ids,area,num]=key==='photo'?['1942',p.name,p.desc,'Arthur Rothstein photographed the road from Fort Worth to Dallas in 1942. No period photograph in this archive has been confirmed as a view of 2412 Hardwick.',frame===3?[0]:[0,1],'photo',frame]:entries[key];
     tag=date+' · '+({area:'Nearby',work:'Artwork',photo:'Photograph',direct:'2412 Hardwick'})[area];
     title=name;
-    content=(num===undefined?'':'<button class="zoom" data-zoom="'+num+'" aria-label="Enlarge '+photos[num].name+'"><img src="'+photos[num].file+'.jpg" alt="'+photos[num].desc+'">'+icon('expand')+'</button>')+'<p>'+intro+'</p><p>'+body+'</p><h3>Sources & reading</h3>'+links(ids);
+    content=(num===undefined?'':'<button class="zoom" data-zoom="'+num+'" aria-label="Enlarge '+photos[num].name+'"><img src="'+photos[num].file+'.jpg" alt="'+photos[num].desc+'">'+icon('expand')+'</button>')+(art[key]?'<figure>'+plate(key)+'</figure>':'')+'<p>'+intro+'</p><p>'+body+'</p><h3>Sources & reading</h3>'+links(ids);
   }
   $('#tag').textContent=tag;
   $('#details').innerHTML='<h2 id="panelTitle">'+title+'</h2>'+content;
@@ -482,7 +470,7 @@ document.addEventListener('click',e=>{
   if(button?.classList.contains('close'))button.closest('dialog').close();
   if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close();
 });
-const articles=all('article'),scenes=all('.scene'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const header=$('header'),titleEl=$('#title'),controls=$('.controls'),progress=$('#progress');
 let queued=false;
 function paint(){
@@ -498,20 +486,6 @@ function paint(){
   for(const el of [spots,controls]){
     el.style.opacity=String(Math.max(0,1-ratio*4));
     el.inert=ratio>.24;
-  }
-  const narrow=innerWidth<=860&&h>600;
-  const target=narrow?h*.7:h*.52;
-  let best=0;
-  articles.forEach((a,i)=>{
-    const r=a.getBoundingClientRect();
-    if(r.top<target)best=i;
-    a.classList.toggle('active',r.top<h*.86&&r.bottom>h*(narrow?.43:.13));
-    a.classList.toggle('past',r.bottom<h*.45);
-  });
-  scenes.forEach((s,i)=>s.classList.toggle('active',i===best));
-  if(best===3&&!reduce.matches){
-    const r=articles[3].getBoundingClientRect();
-    scenes[3].style.setProperty('--drift',(Math.max(0,Math.min(1,(h-r.top)/(h+r.bottom-r.top)))*32-16)+'%');
   }
 }
 function refresh(){
