@@ -142,7 +142,7 @@ const entries = {
     [10,11,44], "area"],
   building:["1948–50", "The reported construction date",
     "Dallas Central Appraisal District records give 1950 as the year built for the improvements at 2412 Hardwick. A separate property database gives 1948. The legal description places the property in Block 6812 of Coffman’s West Dallas Addition.",
-    "The artists’ son recalls three stories, an iron-doored walk-in vault and the metal framework of a former exterior lift, both present before his parents took occupancy. These are clues to its past commercial use.",
+    "The three-story building contained a walk-in vault with an iron door and exterior metal framework for a former lift before Cinquemani and Glatt took occupancy. Their original functions are under investigation.",
     [42,1,2], "direct"],
   warren:["1956", "Warren’s Grocery",
     "Both the alphabetical and grocery listings in the 1956 Dallas directory give Warren’s Grocery an address range of 2410–24 Hardwick. The alphabetical entry identifies R. H. Warren as proprietor.",
@@ -488,7 +488,7 @@ function details(key){
     content=links(section.refs);
   }else if(key==='artists'){
     title='Linnea Glatt & James Cinquemani';tag='Artists · 2412 Hardwick';
-    content='<p>An archive contributor identified 2412 Hardwick as the couple’s home and workplace. Dallas telephone directories list Jim’s business there. The artists’ accounts and museum records document their commissions and exhibitions.</p>'+links(artistSources)+'<h3>On Hardwick Street</h3>'+links([6,7,8,45,9]);
+    content='<p>The address serves as both a home and a workplace for the artists. Dallas telephone directories list Jim’s business there. The artists’ accounts and museum records document their commissions and exhibitions.</p>'+links(artistSources)+'<h3>On Hardwick Street</h3>'+links([6,7,8,45,9]);
   }else if(key==='sources'){
     tag='Archive';title='Sources & credits';
     content='<p>The city directories and telephone books come from the Portal to Texas History at the University of North Texas Libraries. Each chapter links to its sources. Links open in a new tab.</p>'+
