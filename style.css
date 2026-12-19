@@ -444,3 +444,9 @@ figure[data-art=metal] img{max-width:320px}
 .investigation-note strong{font:600 .8rem/1.4 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 .investigation-note p{font-size:1rem;line-height:1.65;margin:.55rem 0 0}
 .building-jump{display:inline-block;color:var(--red);font:600 .85rem/1.6 system-ui,sans-serif;margin-top:1rem;text-decoration:underline;text-underline-offset:4px}
+
+/* West of the Trinity: feature masthead */
+#title h1{white-space:normal;max-width:92%;font-size:min(9.5vw,14svh);margin:2.2svh auto 0}
+#title .hero-subtitle{max-width:34em;width:90%;margin:1.4rem auto 0;font:400 clamp(1.05rem,1.6vw,1.45rem)/1.5 var(--serif);letter-spacing:.005em;text-wrap:balance;color:#fff5e7;text-shadow:0 2px 12px #171410cc}
+@media(max-width:650px){#title h1{font-size:clamp(3.3rem,13vw,5.5rem);max-width:88%}#title h1 em{display:block}#title .hero-subtitle{max-width:24em;margin:1rem auto 0;width:84%;font-size:clamp(1rem,4.1vw,1.2rem)}}
+@media(max-height:620px) and (min-width:651px){#title h1{font-size:min(9vw,13svh)}#title .hero-subtitle{margin:.75rem auto 0;font-size:1rem}}
