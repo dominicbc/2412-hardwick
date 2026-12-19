@@ -98,22 +98,22 @@ const entries = {
     [0], "area", 3],
   mercantile:["1955", "Carpenter Mercantile",
     "The 1955 city directory lists Willis S. Carpenter’s business twice at 2412 Hardwick Avenue. In the alphabetical listing, ditto marks repeat the surname. The classified listing places Carpenter Mercantile Company among general merchandise retailers.",
-    "The entries establish where Carpenter did business. They leave ownership of the property unresolved. The reported construction date of 1948 comes from a separate property database.",
+    "The classified listing describes the store as general merchandise. A separate property database dates the building to 1948.",
     [2,3,42,13], "direct"],
-  gap:["1956–82", "A gap in the records",
-    "The 1956 listing for Warren’s Grocery spans 2410 through 2424 Hardwick. Later city records identify a store and then an industrial use at 2410. None specifies who occupied 2412.",
-    "A floor plan showing the entrances or street directories from the 1960s and 1970s could help establish how businesses used the adjoining addresses. The October 1983 Yellow Pages lists the metals company at 2412.",
+  gap:["1956–82", "Commercial uses on the 2400 block",
+    "The 1956 listing for Warren’s Grocery spans 2410 through 2424 Hardwick. Later city records identify a store and then an industrial use at 2410.",
+    "The October 1983 Yellow Pages lists the metals company at 2412.",
     [16,17,19,22,5,6], "area"],
   grocery:["1957", "Carpenter at 2424",
     "The 1957 Dallas directory listed Willis S. Carpenter’s business as a grocery at 2424 Hardwick Avenue. Two years earlier it had listed Carpenter Mercantile at 2412.",
-    "The directories leave open whether the business moved or the storefronts were divided differently.",
+    "The stores occupied addresses near the intersection of Hardwick and West Commerce.",
     [2,4], "area"],
   certificate:["1982", "Industrial use at 2410",
     "On Nov. 17, 1982, Dallas recorded an indoor industrial use at 2410 Hardwick under the names J. B. Cinquemani and L. Glati.",
-    "The index does not establish whether “L. Glati” refers to Linnea Glatt. The October 1983 Yellow Pages places James Cinquemani Metals Company at 2412.",
+    "The October 1983 Yellow Pages places James Cinquemani Metals Company at 2412.",
     [5,22,6,40], "area"],
   metals:["1983", "A metals shop at 2412",
-    "James Cinquemani went into business for himself in 1980. The October 1983 Dallas Yellow Pages lists James Cinquemani Metals Company at 2412 Hardwick. The date he opened the shop at that address remains uncertain.",
+    "James Cinquemani went into business for himself in 1980. The October 1983 Dallas Yellow Pages lists James Cinquemani Metals Company at 2412 Hardwick.",
     "Earlier in his career, Cinquemani spent a year building armored limousines. In 1975, he joined Dallas Metalsmiths, where he followed designers’ specifications to make pieces in brass, bronze, aluminum and steel.",
     [6,7,38,39,8,9], "direct"],
   fabrication:["1986–87", "Custom metal fabrication",
@@ -126,7 +126,7 @@ const entries = {
     [8,45,9,39], "direct"],
   last:["2007", "24 years of directory listings",
     "The January 2007 Yellow Pages listed James Cinquemani Metals Craftsman at 2412 Hardwick, 24 years after the company appeared at that address in the 1983 volume.",
-    "January 2007 is the date of the most recent directory in this archive. The listing gives no closing date for the shop.",
+    "The 1997 and 2003 listings use the same business name.",
     [6,8,9], "direct"],
   bridge:["1930", "A brief opening for the viaduct",
     "The new Commerce Street Viaduct closed the day Dallas County officials first drove across it. On the afternoon of July 24, 1930, a truck sank into loose soil on the eastern approach. The bridge remained closed until the end of the year.",
@@ -138,19 +138,19 @@ const entries = {
     [10,11], "area"],
   foundry:["1939", "The foundry and the church",
     "In 1939, Federal Pipe & Foundry Company at 2311 Hardwick faced the Church of God in Christ at 2314.",
-    "In 1936, the directory listed only Edw. Jones at 2314. The 1939 edition added the church and identified Jones as a minister. The records give no founding date for the congregation.",
+    "In 1936, the directory listed only Edw. Jones at 2314. The 1939 edition added the church and identified Jones as a minister.",
     [10,11,44], "area"],
   building:["1948", "The reported construction date",
     "A property database dates the building at 2412 Hardwick to 1948 and lists 2,048 square feet of floor space. The legal description places the property in Block 6812 of Coffman’s West Dallas.",
-    "An original permit would help confirm the year. The store in Arthur Rothstein’s 1942 photograph stood at a different address, 300 West Commerce.",
+    "The store in Arthur Rothstein’s 1942 photograph stood at a different address, 300 West Commerce.",
     [42,1,2], "direct"],
   warren:["1956", "Warren’s Grocery",
     "Both the alphabetical and grocery listings in the 1956 Dallas directory give Warren’s Grocery an address range of 2410–24 Hardwick. The alphabetical entry identifies R. H. Warren as proprietor.",
-    "The range includes 2412 and 2424, the addresses listed for Carpenter Mercantile in 1955 and 1957. Neither entry specifies which storefront Warren used or documents a sale between the two merchants.",
+    "The range includes 2412 and 2424, the addresses listed for Carpenter Mercantile in 1955 and 1957.",
     [16,17,18,2,4], "area"],
   neon:["1957", "Ice cream and neon",
     "Joy Ice Cream and Weldon D. Porter’s refrigeration service shared a listing at 2334 Hardwick in 1957. Two sign companies operated nearby, Parker Neon Sign Company at 2345 and Animated Neon Specialties at 2347.",
-    "The directories identify the businesses but give no indication who painted the signs at Carpenter’s market.",
+    "In 1955 Parker Neon was at 206 West Commerce.",
     [18,19,20,21], "area"],
   turnpike:["1957", "The turnpike opens",
     "By Nov. 8, 1957, the Dallas–Fort Worth Turnpike had served a million patrons. The Texas Turnpike Authority had dedicated the road that September.",
@@ -162,7 +162,7 @@ const entries = {
     [23], "area"],
   store:["1980", "A store at 2410",
     "A July 23, 1980, occupancy record names Patricia Hunsucker at 2410 Hardwick. The city classified the business as a general merchandise or food store of 3,500 square feet or less.",
-    "The square footage is the upper limit of a city category. The address falls within the range listed for Warren’s Grocery 24 years earlier. The records show no link between the two businesses beyond the address.",
+    "The square footage is the upper limit of a city category. The address falls within the range listed for Warren’s Grocery 24 years earlier.",
     [22,16,5], "area"],
   press:["1985", "PDQ Press at 2335",
     "A March 13, 1985, occupancy record places PDQ Press at 2335 Hardwick, where the city had recorded a warehouse in 1979.",
@@ -339,12 +339,21 @@ entries.mimi[3]+=' Glatt’s portfolio shows a detail of the six-foot cast bronz
 entries.metal=['Selected work','Architectural metalwork','James Cinquemani’s commissions include work at the Meyerson Symphony Center and Bridwell Library at Southern Methodist University.','The American Institute of Architects’ Dallas chapter recognized him with its Craftsman Award in 1991. The portfolio image is a selection from his site.',[39,51,38],'work'];
 const works={gather:'Linnea Glatt',mimi:'Glatt, Cinquemani, Goldberg & team',metal:'James Cinquemani',harrow:'Linnea Glatt with Jim Cinquemani',arbor:'James Cinquemani',rust:'Linnea Glatt'};
 $('#pieces').innerHTML=Object.keys(works).map(k=>'<button data-open="'+k+'">'+(art[k]?'<img loading="lazy" alt="" src="'+art[k][0]+'">':'<span class="pattern '+k+'"></span>')+'<small>'+entries[k][0]+' &nbsp; ＋</small><strong>'+entries[k][1]+'</strong>'+works[k]+'</button>').join('');
+const districtSources=[["La Bajada and transportation", "Legacies, spring 2018 · historical essay and photographs", "https://texashistory.unt.edu/ark:/67531/metapth1091880/m2/1/high_res_d/Legacies%20Spring%202018.pdf#page=35"], ["The houses of Gulden Lane", "Dallas Free Press · 2020 resident interviews", "https://dallasfreepress.com/west-dallas/does-the-fate-of-west-dallas-rest-on-a-400-foot-tower-next-to-la-bajada/"], ["La Bajada’s women organizers", "Dallas Free Press · 2026 community history", "https://dallasfreepress.com/west-dallas/la-bajada-women-organizing-west-dallas/"], ["Belmont Motor Hotel", "Hotel history and photographs", "https://belmontdallas.com/history/"], ["Alamo Plaza and Belmont addresses", "Dallas City Directory, 1956", "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3511/"], ["Community clinic history", "Los Barrios Unidos Community Clinic", "https://lbucommunityclinic.org/our-history/"], ["Huerta Garage photograph", "Dallas Public Library", "https://dallaslibrary.recollectcms.com/nodes/view/2931"], ["1908 flood panorama", "Library of Congress · Henry Clogenson", "https://commons.wikimedia.org/wiki/File:Dallas,_Texas_Trinity_Flood_1908.jpg"], ["1908 Commerce Street bridge photograph", "DeGolyer Library, SMU", "https://commons.wikimedia.org/wiki/File:Commerce_St._Bridge,_Trinity_River,_Dallas,_Tex.,_April_20,_1908_(16202709128).jpg"], ["West Dallas land use study", "City of Dallas · 1999 historical overview", "https://dallascityhall.com/departments/pnv/Documents/West%20Dallas%20Comprehensive%20Land%20Use%20study%20Revised%201999.pdf"]];
+const districtIds=districtSources.map(s=>sources.push(s)-1);
+entries.levees=["1931–33", "Levees and La Bajada", "Flood-control work along the Trinity opened land for homes. The Continental Bridge opened in 1933.", "La Bajada grew at the western end of the bridge.", [0, 7, 8].map(i=>districtIds[i]), "area"];
+entries.porch=["1940s", "The houses of La Bajada", "Small frame houses went up north of Commerce, including the Espinoza home on Gulden Lane in 1945.", "Connie Ramirez recalled watching downtown from her godparents’ porch swing.", [0, 1, 6].map(i=>districtIds[i]), "area"];
+entries.belmont=["1946", "Belmont Motor Hotel", "Charles Stevens Dilbeck designed the motor hotel on a hill overlooking downtown.", "The $400,000 project involved moving nearly 8,000 cubic yards of earth and rock. The 1956 directory also lists Alamo Plaza Hotel Courts.", [3, 4, 9].map(i=>districtIds[i]), "area"];
+entries.clinic=["1970s", "Los Barrios Unidos clinic", "Residents worked together to establish a neighborhood clinic in a trailer on Herbert Street.", "Josephine Torres helped found the clinic and directed the Bataan Center from 1975.", [2, 5, 0].map(i=>districtIds[i]), "area"];
+entries.bridges=["2012–14", "Two bridges and a changing neighborhood", "The Margaret Hunt Hill Bridge opened in 2012. The former Continental bridge reopened to walkers in 2014.", "La Bajada residents obtained neighborhood height restrictions in 2012.", [0, 1].map(i=>districtIds[i]), "area"];
+entries.commerce=["1955","Shops along West Commerce","The 1955 directory lists trailer rentals, a feed store, a house mover, tank and auto parts companies, a tavern and sign shops between Beckley and Hardwick.","Parker Neon Sign Company was listed at 206 West Commerce in 1955.",[15,20],"area"];
+entries.flats=["1956–57","Homes and shops on Hardwick","In 1956 Maria Olivares lived at 2310 and L. C. Kirby at 2317. The street guide placed apartments at 2335 the next year.","Jack Patrick and Willard Faris lived in the apartments across from Joy Ice Cream and the refrigeration service.",[18,19,21],"area"];
 const locations=[
-[[32.77339,-96.82638,'Louis Roulain','2410 Hardwick','henry'],[32.77247,-96.82688,'Federal Pipe & Foundry','2311 Hardwick','foundry'],[32.77254,-96.82640,'Church of God in Christ','2314 Hardwick','foundry']],
-[[32.77432,-96.82640,'Motor In Market','300 West Commerce','market'],[32.77384,-96.82702,'Bull Calf Stand','301 West Commerce','stand'],[32.77355,-96.82637,'Carpenter Mercantile','2412 Hardwick','mercantile']],
+[[32.77339,-96.82638,'Louis Roulain','2410 Hardwick','henry'],[32.77247,-96.82688,'Federal Pipe & Foundry','2311 Hardwick','foundry'],[32.77254,-96.82640,'Church of God in Christ','2314 Hardwick','foundry'],[32.782723,-96.819192,'Continental Bridge','Trinity crossing','levees']],
+[[32.77432,-96.82640,'Motor In Market','300 West Commerce','market'],[32.77384,-96.82702,'Bull Calf Stand','301 West Commerce','stand'],[32.77355,-96.82637,'Carpenter Mercantile','2412 Hardwick','mercantile'],[32.7693056,-96.8368582,'Belmont Motor Hotel','901 Fort Worth Avenue','belmont']],
 [[32.77368,-96.82636,'Carpenter’s grocery','2424 Hardwick','grocery'],[32.77334,-96.82640,'Warren’s Grocery','2410–24 Hardwick','warren'],[32.77308,-96.82692,'Neon sign shops','2345 and 2347 Hardwick','neon'],[32.77294,-96.82634,'Joy Ice Cream','2334 Hardwick','neon']],
 [[32.77355,-96.82637,'Cinquemani Metals','2412 Hardwick','metals'],[32.77296,-96.82692,'PDQ Press','2335 Hardwick','press'],[32.77294,-96.82634,'A & A Sheet Metal','2334 Hardwick','press']],
-[[32.77355,-96.82637,'Home and studio','2412 Hardwick','artists'],[32.77296,-96.82692,'Haley-Henman Gallery','2335 Hardwick','gallery'],[32.77319,-96.82225,'Modera Trinity','2350 North Beckley','beckley']]];
+[[32.77355,-96.82637,'Home and studio','2412 Hardwick','artists'],[32.77296,-96.82692,'Haley-Henman Gallery','2335 Hardwick','gallery'],[32.77319,-96.82225,'Modera Trinity','2350 North Beckley','beckley'],[32.782723,-96.819192,'Ronald Kirk Bridge','Former Continental crossing','bridges']]];
 let map,layer,era=0;
 const years=$('#years');
 years.innerHTML=walks.map((w,i)=>'<button data-era="'+i+'">'+w.era+'</button>').join('');
@@ -387,7 +396,7 @@ function currentStop(){
 }
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');reveal.unobserve(e.target)}}),{threshold:.04});
 all('.feature h2,.feature figure,.record,.parallel>div').forEach(el=>reveal.observe(el));
-const recordKeys=['bridge','henry','foundry','market','building','mercantile','warren','grocery','neon','turnpike','warehouses','store','gather','certificate','metals','press','fabrication','mimi','harrow','craftsman','arbor','last','gallery','housing','rust','beckley'];
+const recordKeys=['bridge','levees','henry','foundry','market','porch','belmont','building','commerce','mercantile','warren','grocery','flats','neon','turnpike','clinic','warehouses','store','gather','certificate','metals','press','fabrication','mimi','harrow','craftsman','arbor','last','gallery','bridges','housing','rust','beckley'];
 $('#rows').innerHTML=recordKeys.map(key=>{
   const [year,title,,,,area]=entries[key];
   return '<button class="row" data-open="'+key+'" data-area="'+area+'"><b>'+year+'</b><span class="name">'+title+'</span><small>'+(area==='direct'?'2412 Hardwick':area==='work'?'Artwork':'Nearby')+'</small><span class="round">'+icon('plus')+'</span></button>';
@@ -471,15 +480,15 @@ function details(key){
   }else if(key==='sources'){
     tag='Archive';title='Sources & credits';
     content='<p>The city directories and telephone books come from the Portal to Texas History at the University of North Texas Libraries. Each chapter links to its sources. Links open in a new tab.</p>'+
-      '<h3>Photographs</h3><p>Arthur Rothstein took these four photographs on the drive from Fort Worth to Dallas in 1942. Peter Orozco identified the scenes in his reconstruction of the route. The Library of Congress holds the public-domain photographs. None shows a confirmed view of 2412 Hardwick.</p>'+links([0])+
+      '<h3>Photographs</h3><p>Arthur Rothstein took these four photographs on the drive from Fort Worth to Dallas in 1942. Peter Orozco identified the scenes in his reconstruction of the route. The Library of Congress holds the public-domain photographs.</p>'+links([0])+
       '<h3>Hardwick and West Commerce</h3>'+links([10,11,12,1,13,14,44,2,3,15,16,17,18,20,4,19,21,42])+
       '<h3>Occupancy records</h3>'+links([23,22,5,24,43])+
       '<h3>Telephone directories</h3>'+links([6,7,25,26,8,45,27,9])+
       '<h3>Linnea Glatt & James Cinquemani</h3>'+links(artistSources)+
-      '<h3>Neighborhood history</h3>'+links([28,29,30,31,32,33,34,35,36,37]);
+      '<h3>Expanded neighborhood research</h3>'+links(districtIds)+'<h3>Neighborhood history</h3>'+links([28,29,30,31,32,33,34,35,36,37]);
   }else{
     const p=photos[frame];
-    const [date,name,intro,body,ids,area,num]=key==='photo'?['1942',p.name,p.desc,'Arthur Rothstein photographed the road from Fort Worth to Dallas in 1942. No period photograph in this archive has been confirmed as a view of 2412 Hardwick.',frame===3?[0]:[0,1],'photo',frame]:entries[key];
+    const [date,name,intro,body,ids,area,num]=key==='photo'?['1942',p.name,p.desc,'Arthur Rothstein photographed the road from Fort Worth to Dallas in 1942.',frame===3?[0]:[0,1],'photo',frame]:entries[key];
     tag=date+' · '+({area:'Nearby',work:'Artwork',photo:'Photograph',direct:'2412 Hardwick'})[area];
     title=name;
     content=(num===undefined?'':'<button class="zoom" data-zoom="'+num+'" aria-label="Enlarge '+photos[num].name+'"><img src="'+photos[num].file+'.jpg" alt="'+photos[num].desc+'">'+icon('expand')+'</button>')+(art[key]?'<figure>'+plate(key)+'</figure>':'')+'<p>'+intro+'</p><p>'+body+'</p><h3>Sources & reading</h3>'+links(ids);

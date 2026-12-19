@@ -411,3 +411,17 @@ figure[data-art=metal] img{max-width:320px}
 .feature #block>p{font:normal 1rem/1.5 Arial;margin-bottom:12px}
 #years{margin:14px 0 20px;scroll-margin-top:80px}
 @media(max-width:850px){#years button{font-size:.8rem;padding:7px 10px}#block h2{font-size:2.4rem}}
+
+.archivePhoto{display:block;color:inherit;text-align:left;min-width:0;margin-top:22px}
+.archivePhoto img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:left bottom;background:#e4dfd3}
+.archivePhoto span{display:block;font:1.05rem/1.5 Georgia,serif;margin:10px 0}
+.archivePhoto small,.archiveLinks small{display:block;font: .78rem/1.55 Arial,sans-serif;color:#554d40}
+.panorama,.photoArchive{padding:35px max(7vw,(100vw - 1480px)/2) 60px}
+.panorama img{max-height:none}
+.photoArchive{background:#eee8da}
+.photoGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px 5vw}
+.photoArchive h3{margin-top:60px}
+.archiveLinks{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.archiveLinks a{display:block;text-align:left;padding:15px 0;border-top:1px solid #cdc4b4}
+.archivePhoto:hover,.archiveLinks a:hover{color:var(--red)}
+@media(max-width:700px){.photoGrid,.archiveLinks{grid-template-columns:1fr}.photoArchive,.panorama{padding:35px 25px}header nav a[href="#photos"]{display:none}}
