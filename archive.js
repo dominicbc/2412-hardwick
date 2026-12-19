@@ -98,7 +98,7 @@ const entries = {
     [0], "area", 3],
   mercantile:["1955", "Carpenter Mercantile",
     "The 1955 city directory lists Willis S. Carpenter’s business twice at 2412 Hardwick Avenue. In the alphabetical listing, ditto marks repeat the surname. The classified listing places Carpenter Mercantile Company among general merchandise retailers.",
-    "The classified listing describes the store as general merchandise. A separate property database dates the building to 1948.",
+    "The classified listing describes the store as general merchandise. The reported construction dates place the building around 1950.",
     [2,3,42,13], "direct"],
   gap:["1956–82", "Commercial uses on the 2400 block",
     "The 1956 listing for Warren’s Grocery spans 2410 through 2424 Hardwick. Later city records identify a store and then an industrial use at 2410.",
@@ -140,9 +140,9 @@ const entries = {
     "In 1939, Federal Pipe & Foundry Company at 2311 Hardwick faced the Church of God in Christ at 2314.",
     "In 1936, the directory listed only Edw. Jones at 2314. The 1939 edition added the church and identified Jones as a minister.",
     [10,11,44], "area"],
-  building:["1948", "The reported construction date",
-    "A property database dates the building at 2412 Hardwick to 1948 and lists 2,048 square feet of floor space. The legal description places the property in Block 6812 of Coffman’s West Dallas.",
-    "The store in Arthur Rothstein’s 1942 photograph stood at a different address, 300 West Commerce.",
+  building:["1948–50", "The reported construction date",
+    "Dallas Central Appraisal District records give 1950 as the year built for the improvements at 2412 Hardwick. A separate property database gives 1948. The legal description places the property in Block 6812 of Coffman’s West Dallas Addition.",
+    "The artists’ son recalls three stories, an iron-doored walk-in vault and the metal framework of a former exterior lift, both present before his parents took occupancy. These are clues to its past commercial use.",
     [42,1,2], "direct"],
   warren:["1956", "Warren’s Grocery",
     "Both the alphabetical and grocery listings in the 1956 Dallas directory give Warren’s Grocery an address range of 2410–24 Hardwick. The alphabetical entry identifies R. H. Warren as proprietor.",
@@ -341,6 +341,18 @@ const works={gather:'Linnea Glatt',mimi:'Glatt, Cinquemani, Goldberg & team',met
 $('#pieces').innerHTML=Object.keys(works).map(k=>'<button data-open="'+k+'">'+(art[k]?'<img loading="lazy" alt="" src="'+art[k][0]+'">':'<span class="pattern '+k+'"></span>')+'<small>'+entries[k][0]+' &nbsp; ＋</small><strong>'+entries[k][1]+'</strong>'+works[k]+'</button>').join('');
 const districtSources=[["La Bajada and transportation", "Legacies, spring 2018 · historical essay and photographs", "https://texashistory.unt.edu/ark:/67531/metapth1091880/m2/1/high_res_d/Legacies%20Spring%202018.pdf#page=35"], ["The houses of Gulden Lane", "Dallas Free Press · 2020 resident interviews", "https://dallasfreepress.com/west-dallas/does-the-fate-of-west-dallas-rest-on-a-400-foot-tower-next-to-la-bajada/"], ["La Bajada’s women organizers", "Dallas Free Press · 2026 community history", "https://dallasfreepress.com/west-dallas/la-bajada-women-organizing-west-dallas/"], ["Belmont Motor Hotel", "Hotel history and photographs", "https://belmontdallas.com/history/"], ["Alamo Plaza and Belmont addresses", "Dallas City Directory, 1956", "https://texashistory.unt.edu/ark:/67531/metapth806926/m1/3511/"], ["Community clinic history", "Los Barrios Unidos Community Clinic", "https://lbucommunityclinic.org/our-history/"], ["Huerta Garage photograph", "Dallas Public Library", "https://dallaslibrary.recollectcms.com/nodes/view/2931"], ["1908 flood panorama", "Library of Congress · Henry Clogenson", "https://commons.wikimedia.org/wiki/File:Dallas,_Texas_Trinity_Flood_1908.jpg"], ["1908 Commerce Street bridge photograph", "DeGolyer Library, SMU", "https://commons.wikimedia.org/wiki/File:Commerce_St._Bridge,_Trinity_River,_Dallas,_Tex.,_April_20,_1908_(16202709128).jpg"], ["West Dallas land use study", "City of Dallas · 1999 historical overview", "https://dallascityhall.com/departments/pnv/Documents/West%20Dallas%20Comprehensive%20Land%20Use%20study%20Revised%201999.pdf"]];
 const districtIds=districtSources.map(s=>sources.push(s)-1);
+const propertySources = [
+  ['Dallas Central Appraisal District','Commercial property account · year built 1950','https://www.dallascad.org/AcctDetailCom.aspx?ID=00000632455000000'],
+  ['Dallas Central Appraisal District','Second account · year built 1950','https://www.dallascad.org/AcctDetailCom.aspx?ID=0000063245500HS00'],
+  ['Dallas County land records, 1979','Street improvement agreement · Document 197901895644 · Vol. 79189, p. 1271','https://dallas.tx.publicsearch.us/doc/52505887'],
+  ['Dallas County land records, 1983','Deed · Document 198300244068 · Vol. 83024, p. 3862','https://dallas.tx.publicsearch.us/doc/65859944'],
+  ['Greater Dallas directory, 1982','Wholesale furniture · Jackson Distributing Company',unt(1763620,495)],
+  ['Dallas City Directory, 1961','Walter J. Hunsucker · Jackson Distributing Company',unt(806907,1129)]
+].map(s=>sources.push(s)-1);
+entries.building[4].push(...propertySources.slice(0,2));
+entries.hunsucker=["1979–82", "The Hunsucker records", "A July 1979 street improvement agreement signed by W. Jack Hunsucker covers the same parcel later conveyed to James and Linnea. The mailing address on the agreement matches the Garland address listed for Jackson Distributing Company, a furniture wholesaler, in 1982.", "The 1961 Dallas directory associates Walter J. Hunsucker with Jackson Distributing Company. The 1980 city occupancy index names Patricia Hunsucker for a food or general merchandise store at neighboring 2410 Hardwick. The furniture company's documented address was in Garland.", [propertySources[2],propertySources[4],propertySources[5],22], "direct"];
+entries.propertydeed=["1983", "The February 1983 deed", "On February 1, 1983, W. Jack Hunsucker Jr., William S. Hunsucker, Frances Lillian Granger and Elizabeth Moore conveyed the property to James and Linnea. The deed was recorded the following day.", "The deed describes all of Lot 4 and the south 25 feet of Lot 3, Block 6812, Coffman’s West Dallas Addition. It references a 1936 road easement and a survey dated January 21, 1983.", [propertySources[3],propertySources[2],6], "direct"];
+
 entries.levees=["1931–33", "Levees and La Bajada", "Flood-control work along the Trinity opened land for homes. The Continental Bridge opened in 1933.", "La Bajada grew at the western end of the bridge.", [0, 7, 8].map(i=>districtIds[i]), "area"];
 entries.porch=["1940s", "The houses of La Bajada", "Small frame houses went up north of Commerce, including the Espinoza home on Gulden Lane in 1945.", "Connie Ramirez recalled watching downtown from her godparents’ porch swing.", [0, 1, 6].map(i=>districtIds[i]), "area"];
 entries.belmont=["1946", "Belmont Motor Hotel", "Charles Stevens Dilbeck designed the motor hotel on a hill overlooking downtown.", "The $400,000 project involved moving nearly 8,000 cubic yards of earth and rock. The 1956 directory also lists Alamo Plaza Hotel Courts.", [3, 4, 9].map(i=>districtIds[i]), "area"];
@@ -396,7 +408,7 @@ function currentStop(){
 }
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');reveal.unobserve(e.target)}}),{threshold:.04});
 all('.feature h2,.feature figure,.record,.parallel>div').forEach(el=>reveal.observe(el));
-const recordKeys=['bridge','levees','henry','foundry','market','porch','belmont','building','commerce','mercantile','warren','grocery','flats','neon','turnpike','clinic','warehouses','store','gather','certificate','metals','press','fabrication','mimi','harrow','craftsman','arbor','last','gallery','bridges','housing','rust','beckley'];
+const recordKeys=['bridge','levees','henry','foundry','market','porch','belmont','building','commerce','mercantile','warren','grocery','flats','neon','turnpike','clinic','warehouses','hunsucker','store','gather','certificate','propertydeed','metals','press','fabrication','mimi','harrow','craftsman','arbor','last','gallery','bridges','housing','rust','beckley'];
 $('#rows').innerHTML=recordKeys.map(key=>{
   const [year,title,,,,area]=entries[key];
   return '<button class="row" data-open="'+key+'" data-area="'+area+'"><b>'+year+'</b><span class="name">'+title+'</span><small>'+(area==='direct'?'2412 Hardwick':area==='work'?'Artwork':'Nearby')+'</small><span class="round">'+icon('plus')+'</span></button>';
@@ -482,6 +494,7 @@ function details(key){
     content='<p>The city directories and telephone books come from the Portal to Texas History at the University of North Texas Libraries. Each chapter links to its sources. Links open in a new tab.</p>'+
       '<h3>Photographs</h3><p>Arthur Rothstein took these four photographs on the drive from Fort Worth to Dallas in 1942. Peter Orozco identified the scenes in his reconstruction of the route. The Library of Congress holds the public-domain photographs.</p>'+links([0])+
       '<h3>Hardwick and West Commerce</h3>'+links([10,11,12,1,13,14,44,2,3,15,16,17,18,20,4,19,21,42])+
+      '<h3>Building and land records</h3>'+links(propertySources)+
       '<h3>Occupancy records</h3>'+links([23,22,5,24,43])+
       '<h3>Telephone directories</h3>'+links([6,7,25,26,8,45,27,9])+
       '<h3>Linnea Glatt & James Cinquemani</h3>'+links(artistSources)+

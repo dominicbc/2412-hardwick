@@ -433,3 +433,14 @@ figure[data-art=metal] img{max-width:320px}
 .intro-next{justify-content:flex-start;gap:14px;min-height:44px;color:var(--red);font:600 .9rem/1.4 Arial,sans-serif}
 .intro-next span{font-size:1.25rem}
 @media(max-width:850px){.feature .introduction{padding-top:62px;padding-bottom:56px}.feature .intro-location{margin-top:22px}.feature .introduction h2{max-width:14ch}}
+
+/* Building history investigation */
+#building-history{scroll-margin-top:90px}
+.investigation-status{display:inline-flex;align-items:center;gap:.55rem;border:1px solid #a18b69;color:#674529;padding:.55rem .8rem;border-radius:4px;font:600 .77rem/1.3 system-ui,sans-serif;letter-spacing:.04em;margin:1rem 0}
+.investigation-status span{width:.55rem;height:.55rem;background:#aa7846;border-radius:50%}
+.building-chapter .record{margin-top:1.2rem}
+.building-records{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;margin-top:1.5rem}
+.investigation-note{border-left:3px solid #ac825b;padding:1rem 1.25rem;margin-top:2rem;background:#f7f2e6;color:#503c2d}
+.investigation-note strong{font:600 .8rem/1.4 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.investigation-note p{font-size:1rem;line-height:1.65;margin:.55rem 0 0}
+.building-jump{display:inline-block;color:var(--red);font:600 .85rem/1.6 system-ui,sans-serif;margin-top:1rem;text-decoration:underline;text-underline-offset:4px}
