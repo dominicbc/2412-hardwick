@@ -353,6 +353,66 @@ entries.building[4].push(...propertySources.slice(0,2));
 entries.hunsucker=["1979–82", "The Hunsucker records", "A July 1979 street improvement agreement signed by W. Jack Hunsucker covers the same parcel later conveyed to James and Linnea. The mailing address on the agreement matches the Garland address listed for Jackson Distributing Company, a furniture wholesaler, in 1982.", "The 1961 Dallas directory associates Walter J. Hunsucker with Jackson Distributing Company. The 1980 city occupancy index names Patricia Hunsucker for a food or general merchandise store at neighboring 2410 Hardwick. The furniture company's documented address was in Garland.", [propertySources[2],propertySources[4],propertySources[5],22], "direct"];
 entries.propertydeed=["1983", "The February 1983 deed", "On February 1, 1983, W. Jack Hunsucker Jr., William S. Hunsucker, Frances Lillian Granger and Elizabeth Moore conveyed the property to James and Linnea. The deed was recorded the following day.", "The deed describes all of Lot 4 and the south 25 feet of Lot 3, Block 6812, Coffman’s West Dallas Addition. It references a 1936 road easement and a survey dated January 21, 1983.", [propertySources[3],propertySources[2],6], "direct"];
 
+// The newer archival findings and privately held family testimony are kept distinct.
+const moreSources={
+  family:['James Cinquemani, family recollections','Personal written history supplied by the family, December 2026 · not publicly reproduced',null],
+  survey:['January 21, 1983 survey','Original parcel survey, family archive · 2410–2412 Hardwick; details summarized, scan not publicly reproduced',null],
+  boundary:['August 11, 2017 letter','Jim Cinquemani and Linnea Glatt, correspondence regarding the southern boundary; later account supplied by family · not publicly reproduced',null],
+  carpenter1956:['Dallas City Directory, 1956','Willis and Lenora Carpenter · 2424 Hardwick',unt(806926,213)],
+  hunsucker1944:['Dallas City Directory, 1944–45','Walter J., Walter Jr. and William S. Hunsucker; William employed by Brook Mays',unt(806908,2297)],
+  jackson1976:['Greater Dallas White Pages, 1976','Jack-Son Distributing · 3841 Cavalier, Garland',unt(1760783,638)],
+  jackson1981:['Greater Dallas White Pages, 1981','Jack-Son Distributing · Garland',unt(1760774,1902)],
+  jackson1986:['Greater Dallas White Pages, 1986–87','Jack-Son Distributing · Rowlett',unt(1760793,259)],
+  jackson1990:['Greater Dallas White Pages, 1989–90','Jack-Son Distributing · Rowlett',unt(1760782,1415)],
+  dorothy:['Dorothy Hunsucker obituary, 2007','Family account of Jack-Son Distributing Company','https://www.restlandfuneralhome.com/obituaries/dorothy-hunsucker-1055/obituary'],
+  brooks:['Brook Mays & Co. storefront','City of Dallas Office of Historic Preservation · Photograph at 1005 Elm','https://www.flickr.com/photos/cityofdallaspreservation/47974182562'],
+  presto:['Presto Music Times, 1940','Brook Mays building and music instruction','https://elibrary.arcade-museum.com/Presto/1940-2293/32'],
+  joe1955:['Dallas City Directory, 1955','Joe Cinquemani, music teacher · 1109 Elm',unt(806917,220)],
+  joe1956:['Dallas City Directory, 1956','Joe Cinquemani listed among brass instructors',unt(806926,3480)],
+  trumpet:['Music history · Earl D. Irons','University of North Texas dissertation, reference to Giuseppe Cinquemani','https://digital.library.unt.edu/ark:/67531/metadc798248/m2/1/high_res_d/1002782536-Barrow.pdf#page=33'],
+  tcu:['Music history · Ray Edward Luke','Dissertation referring to Joseph Cinquemani as a trumpet instructor at TCU; family identity remains unconfirmed','https://shareok.org/server/api/core/bitstreams/55a79192-1ef2-414b-b87a-d378182efd39/content#page=20'],
+  pappys1957:['Dallas City Directory, 1957','Nightclubs · Pappy’s Showland at 440 West Commerce',unt(806909,277)],
+  pappysHistory:['Dallas Historical Society, Legacies, spring 2022','Pappy’s Showland opening in 1946 and local entertainment history','https://texashistory.unt.edu/ark:/67531/metapth1507369/m1/22/'],
+  pappysArticle:['When Pappy’s Showland lit up West Dallas','Oak Cliff Advocate · photographs, closure and site history','https://oakcliff.advocatemag.com/2019/03/pappys-showland/'],
+  oral:['Ronald L. Davis Oral History Collection','SMU DeGolyer Library · Carl “Pappy” Dolson, OHC 13, March 19, 1974; 70-page interview description','https://www.smu.edu/-/media/site/libraries/degolyer/pdfs/ronald-davis-oral-history-collection.pdf?la=en#page=43'],
+  allied1961:['Dallas City Directory, 1961','Allied Fence Company · 266 West Commerce',unt(806907,244)],
+  locMarket:['Motor In Market, 1942','Library of Congress · Arthur Rothstein, original negative record','https://www.loc.gov/item/2017775274/'],
+  locJake:['Jake’s Auto Parts, 1942','Library of Congress · Arthur Rothstein, original negative record','https://www.loc.gov/item/2017775247/'],
+  annex:['West Dallas Environmental History','Texas Senate · annexation in 1952, historic aerial images','https://senate.texas.gov/members/d23/westdal/tsld033.htm'],
+  tolbert:['Frank X. Tolbert','Handbook of Texas · journalist and historian, died January 9, 1984','https://www.tshaonline.org/handbook/entries/tolbert-francis'],
+  tolbertPapers:['Tolbert papers','Southwest Collection, Texas Tech University · manuscript collection guide','https://www.depts.ttu.edu/swco/guide/t.php'],
+  tolbert2:['Frank X. Tolbert 2, obituary','Dallas Morning News, 2023 · artist and Ann Stautberg','https://www.legacy.com/us/obituaries/dallasmorningnews/name/frank-tolbert-obituary?id=52527240'],
+  tolbertStudio:['Remembering Frank X. Tolbert 2','D Magazine · Dallas artistic life and studio','https://www.dmagazine.com/arts-entertainment/2023/07/remembering-legendary-texas-artist-frank-x-tolbert-2/'],
+  ann:['Ann Stautberg','Andrew Durham Gallery · biography of the artist','https://andrewdurhamgallery.com/ann-stautberg'],
+  patent:['US Patent 5,568,784','Flag Support System · James Cinquemani Jr. and Tucker Willis · issued October 29, 1996','https://patentimages.storage.googleapis.com/32/c7/30/d87949576b3fe7/US5568784.pdf'],
+  aerials:['Dallas Municipal Archives','Aerial map photographs, 1930, 1949, 1974, 1979 · Collection 2003-001','https://dallascityhall.com/government/citysecretary/archives/Pages/Archives_2003-001.aspx'],
+  smuAerial:['Dallas aerial photographs, 1945','SMU Libraries · USDA survey','https://www.smu.edu/libraries/locations/special-collections/digital/agr'],
+  senateAerial:['West Dallas Environmental History','Texas Senate · historic aerial photographs from 1930 through the 1970s','https://senate.texas.gov/members/d23/west-dallas.php'],
+  sanborn:['Sanborn Fire Insurance Maps','Library of Congress · West Dallas, 1922–August 1950, vol. 5; property-specific sheet not yet confirmed','https://www.loc.gov/item/sanborn08492_017/']
+};
+const more=Object.fromEntries(Object.entries(moreSources).map(([key,value])=>[key,sources.push(value)-1]));
+entries.market[4].push(more.locMarket,more.allied1961);
+entries.building[3]='The family’s January 21, 1983 survey describes three-story brick and stone, an adjoining single-story brick structure and a separate metal shed. A walk-in vault survives, but its original purpose is unknown. Jim recalls the former freight lift carrying furniture cartons before the sellers removed it.';
+entries.building[4].push(more.survey,more.family);
+entries.gap[2]='The 1956 Warren’s Grocery listing spans 2410 through 2424 Hardwick. The Carpenter grocery appears at 2424 in 1957. Neither record establishes occupancy of the exact 2412 structure between 1956 and the Hunsucker acquisition.';
+entries.gap[3]='Jim believes the Hunsuckers took over the property in 1964. The 1979 street improvement agreement and February 1983 deed provide documentary anchors. The 1964 transfer and earlier chain of title remain unconfirmed.';
+entries.gap[4].push(more.carpenter1956,more.family,propertySources[2],propertySources[3]);
+entries.grocery[3]='Willis and Lenora Carpenter were listed at 2424 in 1956. The business may have moved a few doors down or its address may have been recorded differently; the evidence does not settle that question.';
+entries.grocery[4].push(more.carpenter1956);
+entries.hunsucker[0]='c. 1964–1983';
+entries.hunsucker[2]='Jim recalls the Hardwick property as the Hunsucker family’s furniture warehouse and believes their ownership began around 1964. The 1961 directory associated Walter J. Hunsucker with Jackson Distributing, while 1976 and 1981 listings place Jack-Son Distributing in Garland. The 1979 street agreement signed by W. Jack Hunsucker uses that address.';
+entries.hunsucker[3]='In 1982 the furniture wholesaler was still listed in Garland; later listings place it in Rowlett. Dorothy Hunsucker’s obituary confirms that she and Jack owned the firm. Jim recalls the November 1982 purchase contract and a ninety-day period for the furniture warehouse to be cleared. A 1964 deed has not yet been located.';
+entries.hunsucker[4].push(more.family,more.jackson1976,more.jackson1981,more.jackson1986,more.jackson1990,more.dorothy);
+entries.propertydeed[4].push(more.survey,more.family);
+entries.pappys=['1946–1958','Pappy’s Showland','Pappy Dolsen opened the large West Commerce entertainment venue in 1946 on the site of a pecan grove. The 1957 city directory listed it at 440 West Commerce. It closed in 1958, and its site later became a mobile-home and RV park, then apartments.','SMU holds a 70-page interview with Dolsen, recorded March 19, 1974, in the Ronald L. Davis Oral History Collection, OHC 13. It discusses Dallas nightlife, including the period before and during World War II. The transcript itself has not been reviewed for this history.',[more.pappys1957,more.pappysHistory,more.pappysArticle,more.oral,more.family],'area'];
+entries.allied=['1961–1980s','From market to fence company','Allied Fence was listed at 266 West Commerce in 1961. Peter Orozco identifies this as the site of the Motor In Market Rothstein photographed in 1942.','Jim recalls Cantrell Motors on or near this corner in the early 1970s, and Peterson Tractor followed by Long Building Supply behind the Hardwick building. Those locations and dates have not been independently verified.',[more.allied1961,0,more.locMarket,more.family],'area'];
+entries.brookmays=['1944–1983','A door from Elm Street','The 1944–45 Dallas directory lists William S. Hunsucker as a Brook Mays clerk, in the household of Walter J. Sr. and Jr. William appears among the sellers on the 1983 deed. Jim recalls the sellers leaving behind large glass doors salvaged from the old Brook Mays store; one became his office table.','The music store at 1005 Elm housed many teachers’ studios. Family history connects a Cinquemani ancestor to its music instruction. Records document Giuseppe Cinquemani, principal trumpet of the Dallas Symphony in the 1920s, and Joe Cinquemani, teaching at 1109 Elm in 1955. The family link, teaching locations and precise provenance of the doors remain to be confirmed.',[more.family,more.hunsucker1944,propertySources[3],more.brooks,more.presto,more.joe1955,more.joe1956,more.trumpet,more.tcu],'direct'];
+entries.survey=['Jan. 21, 1983','The original survey','The January 1983 survey describes 2410–2412 Hardwick Street, Lot 4 and the south 25 feet of Lot 3, Block 6812, Coffman’s West Dallas Addition. The indicated parcel is 75 by 122 feet (9,150 square feet by calculation). It refers to an eleven-foot easement dated September 28, 1936.','The plan depicts a three-story brick-and-stone building, an adjoining one-story brick structure and a separate metal shed measuring 28.2 by 21.7 feet. The sketch labels 0.6 and 0.8 feet at the shed’s southern side. The original is a historical record, not a determination of current boundaries.',[more.survey,propertySources[3],more.family],'direct'];
+entries.tolbert=['1983–84?','A visit from Frank X. Tolbert','Jim recalls Frank X. Tolbert, the Dallas Morning News journalist, visiting when his son Frank X. Tolbert 2 and Ann Stautberg had moved in. He described the area as a center of crime. Tolbert died January 9, 1984, which narrows the possible date if the visit occurred after the purchase.','Jim remembers telephone equipment that led to speculation about the building’s past. The exact location of the other artists’ studio and any undocumented past use of 2412 remain open questions. The oral recollection is not evidence of a particular illicit activity at the property.',[more.family,more.tolbert,more.tolbertPapers,more.tolbert2,more.tolbertStudio,more.ann],'direct'];
+entries.patent=['1996','The Hardwick address on a US patent','US Patent 5,568,784, Flag Support System, names Tucker Willis and James Cinquemani Jr. as inventors. It was filed May 15, 1995 and granted October 29, 1996. Jim’s listed address is 2412 Hardwick.','The Texas Sculpture Garden credits Jim with 14 patented designs and architectural commissions. The patent establishes the address’s connection to his design work; it does not prove that every part of the invention was made at Hardwick.',[more.patent,39],'direct'];
+entries.deck=['c. 2001','A family rebuilds the old deck','Jim recalls repairing the original side porch, rebuilding the deck around the turn of the century and adding a cedar arbor and metal railings. His son helped with the new floor.','He also recalls the freight lift, old septic system and galvanized piping that survived from the building’s earlier uses. The exact dates of the repairs are based on family recollection.',[more.family,more.survey,more.annex,30],'direct'];
+entries.boundary=['2017','A disputed southern boundary','According to Jim, a survey commissioned during the sale of the neighboring parcel placed the property line nearly four feet inside the existing metal building. He commissioned another survey and challenged the neighboring survey. On August 11, 2017, Jim and Linnea wrote seeking an amicable resolution and protecting their interests.','Jim reports that an adverse-possession claim was unsuccessful. The 1983 survey shows the shed within the drawn parcel. The later surveys and final resolution have not been independently obtained, and this account makes no determination of current legal boundaries.',[more.boundary,more.survey,propertySources[3]],'direct'];
+
 entries.levees=["1931–33", "Levees and La Bajada", "Flood-control work along the Trinity opened land for homes. The Continental Bridge opened in 1933.", "La Bajada grew at the western end of the bridge.", [0, 7, 8].map(i=>districtIds[i]), "area"];
 entries.porch=["1940s", "The houses of La Bajada", "Small frame houses went up north of Commerce, including the Espinoza home on Gulden Lane in 1945.", "Connie Ramirez recalled watching downtown from her godparents’ porch swing.", [0, 1, 6].map(i=>districtIds[i]), "area"];
 entries.belmont=["1946", "Belmont Motor Hotel", "Charles Stevens Dilbeck designed the motor hotel on a hill overlooking downtown.", "The $400,000 project involved moving nearly 8,000 cubic yards of earth and rock. The 1956 directory also lists Alamo Plaza Hotel Courts.", [3, 4, 9].map(i=>districtIds[i]), "area"];
@@ -360,10 +420,16 @@ entries.clinic=["1970s", "Los Barrios Unidos clinic", "Residents worked together
 entries.bridges=["2012–14", "Two bridges and a changing neighborhood", "The Margaret Hunt Hill Bridge opened in 2012. The former Continental bridge reopened to walkers in 2014.", "La Bajada residents obtained neighborhood height restrictions in 2012.", [0, 1].map(i=>districtIds[i]), "area"];
 entries.commerce=["1955","Shops along West Commerce","The 1955 directory lists trailer rentals, a feed store, a house mover, tank and auto parts companies, a tavern and sign shops between Beckley and Hardwick.","Parker Neon Sign Company was listed at 206 West Commerce in 1955.",[15,20],"area"];
 entries.flats=["1956–57","Homes and shops on Hardwick","In 1956 Maria Olivares lived at 2310 and L. C. Kirby at 2317. The street guide placed apartments at 2335 the next year.","Jack Patrick and Willard Faris lived in the apartments across from Joy Ice Cream and the refrigeration service.",[18,19,21],"area"];
+walks[1].copy.push("In 1946 Pappy’s Showland opened farther along West Commerce. The club closed in 1958; its site later housed a trailer park.");
+walks[1].refs.push(more.pappys1957,more.pappysHistory,more.pappysArticle,more.locMarket,more.locJake);
+walks[2].copy.push("Allied Fence was listed at 266 West Commerce in 1961. Jim recalls the Hunsucker family’s furniture warehouse on Hardwick by about 1964, though their exact acquisition date remains unconfirmed.");
+walks[2].refs.push(more.allied1961,more.family,propertySources[2],more.jackson1976);
+walks[3].copy.push("The 1983 survey documents the existing brick buildings and metal shed. A 1996 US patent lists James Cinquemani Jr. at 2412 Hardwick.");
+walks[3].refs.push(more.patent,more.survey,propertySources[3]);
 const locations=[
 [[32.77339,-96.82638,'Louis Roulain','2410 Hardwick','henry'],[32.77247,-96.82688,'Federal Pipe & Foundry','2311 Hardwick','foundry'],[32.77254,-96.82640,'Church of God in Christ','2314 Hardwick','foundry'],[32.782723,-96.819192,'Continental Bridge','Trinity crossing','levees']],
 [[32.77432,-96.82640,'Motor In Market','300 West Commerce','market'],[32.77384,-96.82702,'Bull Calf Stand','301 West Commerce','stand'],[32.77355,-96.82637,'Carpenter Mercantile','2412 Hardwick','mercantile'],[32.7693056,-96.8368582,'Belmont Motor Hotel','901 Fort Worth Avenue','belmont']],
-[[32.77368,-96.82636,'Carpenter’s grocery','2424 Hardwick','grocery'],[32.77334,-96.82640,'Warren’s Grocery','2410–24 Hardwick','warren'],[32.77308,-96.82692,'Neon sign shops','2345 and 2347 Hardwick','neon'],[32.77294,-96.82634,'Joy Ice Cream','2334 Hardwick','neon']],
+[[32.77368,-96.82636,'Carpenter’s grocery','2424 Hardwick','grocery'],[32.77334,-96.82640,'Warren’s Grocery','2410–24 Hardwick','warren'],[32.77308,-96.82692,'Neon sign shops','2345 and 2347 Hardwick','neon'],[32.77294,-96.82634,'Joy Ice Cream','2334 Hardwick','neon'],[32.77432,-96.82640,'Allied Fence','266 West Commerce','allied'],[32.77355,-96.82637,'Hunsucker warehouse','2412 Hardwick · c. 1964 (recollection)','hunsucker']],
 [[32.77355,-96.82637,'Cinquemani Metals','2412 Hardwick','metals'],[32.77296,-96.82692,'PDQ Press','2335 Hardwick','press'],[32.77294,-96.82634,'A & A Sheet Metal','2334 Hardwick','press']],
 [[32.77355,-96.82637,'Home and studio','2412 Hardwick','artists'],[32.77296,-96.82692,'Haley-Henman Gallery','2335 Hardwick','gallery'],[32.77319,-96.82225,'Modera Trinity','2350 North Beckley','beckley'],[32.782723,-96.819192,'Ronald Kirk Bridge','Former Continental crossing','bridges']]];
 let map,layer,era=0;
@@ -408,7 +474,7 @@ function currentStop(){
 }
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');reveal.unobserve(e.target)}}),{threshold:.04});
 all('.feature h2,.feature figure,.record,.parallel>div').forEach(el=>reveal.observe(el));
-const recordKeys=['bridge','levees','henry','foundry','market','porch','belmont','building','commerce','mercantile','warren','grocery','flats','neon','turnpike','clinic','warehouses','hunsucker','store','gather','certificate','propertydeed','metals','press','fabrication','mimi','harrow','craftsman','arbor','last','gallery','bridges','housing','rust','beckley'];
+const recordKeys=['bridge','levees','henry','foundry','market','porch','belmont','pappys','building','commerce','mercantile','warren','grocery','gap','flats','neon','turnpike','allied','hunsucker','clinic','warehouses','store','gather','certificate','survey','propertydeed','brookmays','metals','tolbert','press','fabrication','mimi','harrow','patent','craftsman','deck','arbor','last','gallery','bridges','housing','boundary','rust','beckley'];
 $('#rows').innerHTML=recordKeys.map(key=>{
   const [year,title,,,,area]=entries[key];
   return '<button class="row" data-open="'+key+'" data-area="'+area+'"><b>'+year+'</b><span class="name">'+title+'</span><small>'+(area==='direct'?'2412 Hardwick':area==='work'?'Artwork':'Nearby')+'</small><span class="round">'+icon('plus')+'</span></button>';
@@ -476,7 +542,7 @@ screenEl.addEventListener('touchend',e=>{
 function links(ids){
   return ids.map(i=>{
     const [heading,hint,url]=sources[i];
-    return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+heading+'<small>'+hint+'</small></a>';
+    return url?'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+heading+'<small>'+hint+'</small></a>':'<div class="private-source">'+heading+'<small>'+hint+'</small></div>';
   }).join('');
 }
 function details(key){
@@ -488,13 +554,18 @@ function details(key){
     content=links(section.refs);
   }else if(key==='artists'){
     title='Linnea Glatt & James Cinquemani';tag='Artists · 2412 Hardwick';
-    content='<p>The address serves as both a home and a workplace for the artists. Dallas telephone directories list Jim’s business there. The artists’ accounts and museum records document their commissions and exhibitions.</p>'+links(artistSources)+'<h3>On Hardwick Street</h3>'+links([6,7,8,45,9]);
+    content='<p>The address serves as both a home and a workplace for the artists. Dallas telephone directories list Jim’s business there. The artists’ accounts and museum records document their commissions and exhibitions.</p>'+links(artistSources)+'<h3>On Hardwick Street</h3>'+links([6,7,8,45,9,more.patent,more.family]);
   }else if(key==='sources'){
     tag='Archive';title='Sources & credits';
     content='<p>The city directories and telephone books come from the Portal to Texas History at the University of North Texas Libraries. Each chapter links to its sources. Links open in a new tab.</p>'+
-      '<h3>Photographs</h3><p>Arthur Rothstein took these four photographs on the drive from Fort Worth to Dallas in 1942. Peter Orozco identified the scenes in his reconstruction of the route. The Library of Congress holds the public-domain photographs.</p>'+links([0])+
+      '<h3>Photographs</h3><p>Arthur Rothstein took these four photographs on the drive from Fort Worth to Dallas in 1942. Peter Orozco identified the scenes in his reconstruction of the route. The Library of Congress holds the public-domain photographs. Other archival photographs are linked at their original sources.</p>'+links([0,more.locMarket,more.locJake,more.brooks,more.pappysArticle])+
       '<h3>Hardwick and West Commerce</h3>'+links([10,11,12,1,13,14,44,2,3,15,16,17,18,20,4,19,21,42])+
       '<h3>Building and land records</h3>'+links(propertySources)+
+      '<h3>Family archive · Firsthand accounts</h3><p>These private primary sources are summarized in the relevant chapters. Personal recollections and hypotheses are identified as such; they do not establish undocumented events.</p>'+links([more.family,more.survey,more.boundary])+
+      '<h3>The Hunsuckers and Brook Mays</h3>'+links([more.hunsucker1944,more.jackson1976,more.jackson1981,more.jackson1986,more.jackson1990,more.dorothy,more.presto,more.joe1955,more.joe1956,more.trumpet,more.tcu])+
+      '<h3>West Commerce nightlife and neighborhood history</h3>'+links([more.pappys1957,more.pappysHistory,more.pappysArticle,more.oral,more.allied1961,more.annex,more.carpenter1956])+
+      '<h3>Frank X. Tolbert and the arts</h3>'+links([more.tolbert,more.tolbertPapers,more.tolbert2,more.tolbertStudio,more.ann,more.patent])+
+      '<h3>Further archival collections</h3>'+links([more.aerials,more.smuAerial,more.senateAerial,more.sanborn])+
       '<h3>Occupancy records</h3>'+links([23,22,5,24,43])+
       '<h3>Telephone directories</h3>'+links([6,7,25,26,8,45,27,9])+
       '<h3>Linnea Glatt & James Cinquemani</h3>'+links(artistSources)+
